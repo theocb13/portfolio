@@ -168,13 +168,12 @@ export const sideProjects: SideProject[] = [
       "Validation terrain avec de vrais utilisateurs, partenariats clubs (QR codes en club), publication sur l'App Store.",
     tags: ["React Native", "Expo", "Supabase", "Mobile", "JavaScript", "Produit", "Startup"],
     accent: { primary: "#4F46E5", secondary: "#C4F82A" },
-    // TODO : décommenter au fur et à mesure que les captures sont ajoutées dans public/projects/.
     screenshots: [
-      // { src: "/projects/compasssport-1.png", alt: "Liste des clubs avec filtres" },
-      // { src: "/projects/compasssport-2.png", alt: "Carte des clubs" },
-      // { src: "/projects/compasssport-3.png", alt: "Fiche d'un club" },
-      // { src: "/projects/compasssport-4.png", alt: "Favoris et profil" },
-      // { src: "/projects/compasssport-5.png", alt: "Statistiques personnelles" },
+      { src: "/projects/compasssport-1.png", alt: "Onglet Clubs : recherche, filtres Padel et Futsal, cartes de clubs avec photo, distance et horaires" },
+      { src: "/projects/compasssport-2.png", alt: "Onglet Carte : carte de Marseille avec les clubs de padel et de futsal en marqueurs" },
+      { src: "/projects/compasssport-3.png", alt: "Fiche du club Padel Marseille : photo, note, adresse, horaires, mini-carte et bouton Réserver en ligne" },
+      { src: "/projects/compasssport-4.png", alt: "Onglet Profil : clubs favoris, sport préféré, abonnement et réglages du compte" },
+      { src: "/projects/compasssport-5.png", alt: "Écran Mes stats : répartition des favoris entre padel et futsal, villes explorées" },
     ],
     github: undefined, // TODO : lien GitHub
     demo: undefined, // TODO : { label: "Télécharger l'APK", href: "…" }
