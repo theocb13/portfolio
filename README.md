@@ -4,6 +4,8 @@ Mon site professionnel : je crée des sites rapides et sur mesure pour les comme
 
 **[Voir le site en ligne](https://theo-dev-silk.vercel.app)**
 
+![Aperçu du site](docs/apercu.png)
+
 ## Contenu
 
 - Présentation et engagements (performance, délais, prix fixe)
