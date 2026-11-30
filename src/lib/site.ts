@@ -97,23 +97,87 @@ export const projects: Project[] = [
 ];
 
 export type SideProject = {
+  slug: string;
   name: string;
   kind: string;
+  tagline: string;
+  role: string;
+  status: string;
+  platforms: string;
   summary: string;
+  problem: string;
   features: string[];
+  highlights: string[]; // version courte des fonctionnalités, pour la carte de la page d'accueil
   stack: string[];
-  link?: { label: string; href: string };
+  challenges: { title: string; text: string }[];
+  nextSteps: string;
+  tags: string[];
+  accent: { primary: string; secondary: string };
+  // Captures portrait de l'app, à déposer dans public/projects/ (ex. "/projects/compasssport-1.png").
+  // Tant que la liste est vide, la page affiche la maquette de l'app à la place.
+  screenshots: { src: string; alt: string }[];
+  github?: string; // TODO : lien GitHub (laisser vide tant que le dépôt est privé)
+  demo?: { label: string; href: string }; // TODO : lien démo / APK
 };
 
 // Projets personnels, présentés hors des démos clients.
 export const sideProjects: SideProject[] = [
   {
+    slug: "compasssport",
     name: "CompassSport",
-    kind: "Application mobile · projet personnel",
+    kind: "Application mobile · co-fondateur technique",
+    tagline: "Trouver et réserver un terrain de padel ou de futsal autour d'Aix-Marseille, en un seul endroit.",
+    role: "Co-fondateur technique (dev & produit). Mon associé gère le développement commercial et les partenariats clubs.",
+    status: "Prototype fonctionnel (APK Android via EAS Build), phase de validation terrain à venir.",
+    platforms: "Android (iOS prévu via EAS Submit)",
     summary:
-      "Annuaire des clubs de padel et de futsal à Marseille : carte interactive, recherche, filtres avancés et tri par distance, fiches clubs avec horaires, comptes utilisateurs et abonnement avec réductions pour les moins de 26 ans.",
-    features: ["Carte interactive", "Géolocalisation", "Comptes et abonnement", "Statistiques"],
-    stack: ["React Native", "Expo", "Supabase", "Leaflet"],
+      "CompassSport est une app mobile hyperlocale qui agrège plus de 23 clubs de padel et de futsal de la région Aix-Marseille. Elle donne une vue transversale entre les clubs (disponibilités, filtres, carte), ce qu'aucune plateforme de club individuelle ne propose, puis redirige intelligemment vers la réservation.",
+    problem:
+      "L'offre padel est fragmentée entre Playtomic, Doinsport et les apps propres à chaque club. Le joueur doit jongler entre plusieurs plateformes pour trouver un terrain près de chez lui.",
+    features: [
+      "Redirection intelligente vers la réservation : lien direct, sinon recherche Google pré-remplie, sinon appel téléphonique",
+      "Filtres avancés « ouvert maintenant » et par ville",
+      "Mini-carte interactive (Leaflet dans une WebView)",
+      "Authentification et favoris synchronisés (Supabase, Row Level Security)",
+      "Réinitialisation du mot de passe par code à 6 chiffres envoyé par email (Resend SMTP)",
+      "Écran de statistiques personnelles",
+      "Partage d'un club via la Share API native",
+      "UI soignée : tab bar flottante en pilule, micro-animations (cœur, chevrons, pressables), skeleton loaders, pull-to-refresh, empty states",
+    ],
+    highlights: ["23+ clubs agrégés", "Redirection vers la réservation", "Carte interactive", "Favoris synchronisés"],
+    stack: ["React Native", "Expo (SDK 53)", "EAS Build", "Supabase", "Resend", "Leaflet"],
+    challenges: [
+      {
+        title: "Une carte compatible Expo Go",
+        text: "react-native-maps n'est plus compatible avec Expo Go à partir du SDK 53 : j'ai intégré une carte Leaflet dans une WebView.",
+      },
+      {
+        title: "Réinitialiser un mot de passe sans deep link",
+        text: "Les liens de réinitialisation ne fonctionnent pas sous Expo Go : l'utilisateur reçoit à la place un code à 6 chiffres par email.",
+      },
+      {
+        title: "Sécuriser les données",
+        text: "Policies Row Level Security sur Supabase, plus une vue SQL de suivi des abonnés.",
+      },
+      {
+        title: "Variables d'environnement dans le cloud",
+        text: "Le fichier .env n'est pas versionné : les variables sont injectées dans les builds cloud EAS via eas env.",
+      },
+    ],
+    nextSteps:
+      "Validation terrain avec de vrais utilisateurs, partenariats clubs (QR codes en club), publication sur l'App Store.",
+    tags: ["React Native", "Expo", "Supabase", "Mobile", "JavaScript", "Produit", "Startup"],
+    accent: { primary: "#4F46E5", secondary: "#C4F82A" },
+    // TODO : décommenter au fur et à mesure que les captures sont ajoutées dans public/projects/.
+    screenshots: [
+      // { src: "/projects/compasssport-1.png", alt: "Liste des clubs avec filtres" },
+      // { src: "/projects/compasssport-2.png", alt: "Carte des clubs" },
+      // { src: "/projects/compasssport-3.png", alt: "Fiche d'un club" },
+      // { src: "/projects/compasssport-4.png", alt: "Favoris et profil" },
+      // { src: "/projects/compasssport-5.png", alt: "Statistiques personnelles" },
+    ],
+    github: undefined, // TODO : lien GitHub
+    demo: undefined, // TODO : { label: "Télécharger l'APK", href: "…" }
   },
 ];
 
