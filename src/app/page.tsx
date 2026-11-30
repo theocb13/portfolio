@@ -111,7 +111,7 @@ export default function Home() {
               <p className="text-sm font-semibold tracking-[0.14em] text-accent uppercase">Réalisations</p>
               <h2 className="font-display text-4xl font-bold tracking-tight md:text-6xl">Testez-les comme vos clients.</h2>
               <p className="text-lg text-muted">
-                Deux sites de démonstration pour des entreprises fictives, entièrement fonctionnels. Ouvrez-les sur votre téléphone.
+                Quatre sites de démonstration pour des entreprises fictives, entièrement fonctionnels : réservation, commande, devis. Ouvrez-les sur votre téléphone.
               </p>
             </div>
             <div className="grid gap-12 md:grid-cols-2 md:gap-8">

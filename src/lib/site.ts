@@ -62,6 +62,38 @@ export const projects: Project[] = [
     },
     theme: { bg: "#fbf7f0", fg: "#2b1d14", accent: "#a4511c" },
   },
+  {
+    name: "Le Galet",
+    kind: "Bistrot méditerranéen",
+    url: "https://demo-restaurant-lime.vercel.app",
+    repo: "https://github.com/theocb13/demo-restaurant",
+    headline: "La mer dans l'assiette.",
+    summary:
+      "Site pour un restaurant de quartier : carte filtrable (végétarien, sans gluten), réservation de table par service avec ajout à l'agenda, groupes et privatisation.",
+    features: ["Réservation de table", "Carte filtrable", "Service en direct"],
+    photo: {
+      src: u("photo-1766832255363-c9f060ade8b0"),
+      credit: "Tanja Tepavac",
+      page: "https://unsplash.com/photos/elegant-dining-tables-set-in-a-cozy-restaurant-interior-jSH-7IjJVsQ",
+    },
+    theme: { bg: "#f6f1e7", fg: "#17201e", accent: "#1d5563" },
+  },
+  {
+    name: "Ondin",
+    kind: "Plombier chauffagiste",
+    url: "https://demo-artisan-tau.vercel.app",
+    repo: "https://github.com/theocb13/demo-artisan",
+    headline: "Le plombier qui arrive vite.",
+    summary:
+      "Site pour un artisan du dépannage : disponibilité en direct, estimateur de prix, vérification de la zone d'intervention sur carte et demande de devis en 3 étapes.",
+    features: ["Estimateur de prix", "Zone d'intervention", "Devis en ligne"],
+    photo: {
+      src: u("photo-1676210134188-4c05dd172f89"),
+      credit: "Timur Shakerzianov",
+      page: "https://unsplash.com/photos/a-man-working-on-a-pipe-in-a-wall-c314Gh8dXAo",
+    },
+    theme: { bg: "#f4f6f9", fg: "#0d1f33", accent: "#c2410c" },
+  },
 ];
 
 export type Offer = {
