@@ -18,6 +18,7 @@ export const site = {
 const u = (id: string) => `https://images.unsplash.com/${id}`;
 
 export type Project = {
+  slug: string; // nom des captures dans public/work/ (SLUG-desktop.webp, SLUG-mobile.webp)
   name: string;
   kind: string;
   url: string;
@@ -31,6 +32,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "salon",
     name: "Maison Sève",
     kind: "Salon de coiffure",
     url: "https://demo-salon-pearl.vercel.app",
@@ -47,6 +49,7 @@ export const projects: Project[] = [
     theme: { bg: "#f7f3ee", fg: "#1c1a17", accent: "#9a4a2e" },
   },
   {
+    slug: "boulangerie",
     name: "Les Mies Dorées",
     kind: "Boulangerie artisanale",
     url: "https://demo-boulangerie-opal.vercel.app",
@@ -63,6 +66,7 @@ export const projects: Project[] = [
     theme: { bg: "#fbf7f0", fg: "#2b1d14", accent: "#a4511c" },
   },
   {
+    slug: "restaurant",
     name: "Le Galet",
     kind: "Bistrot méditerranéen",
     url: "https://demo-restaurant-lime.vercel.app",
@@ -79,6 +83,7 @@ export const projects: Project[] = [
     theme: { bg: "#f6f1e7", fg: "#17201e", accent: "#1d5563" },
   },
   {
+    slug: "artisan",
     name: "Ondin",
     kind: "Plombier chauffagiste",
     url: "https://demo-artisan-tau.vercel.app",
@@ -113,7 +118,7 @@ export type SideProject = {
   nextSteps: string;
   tags: string[];
   accent: { primary: string; secondary: string };
-  // Captures portrait de l'app, à déposer dans public/projects/ (ex. "/projects/compasssport-1.png").
+  // Captures portrait de l'app, à déposer dans public/projects/ (ex. "/projects/compasssport-1.webp").
   // Tant que la liste est vide, la page affiche la maquette de l'app à la place.
   screenshots: { src: string; alt: string }[];
   github?: string; // TODO : lien GitHub (laisser vide tant que le dépôt est privé)
@@ -169,11 +174,11 @@ export const sideProjects: SideProject[] = [
     tags: ["React Native", "Expo", "Supabase", "Mobile", "JavaScript", "Produit", "Startup"],
     accent: { primary: "#4F46E5", secondary: "#C4F82A" },
     screenshots: [
-      { src: "/projects/compasssport-1.png", alt: "Onglet Clubs : recherche, filtres Padel et Futsal, cartes de clubs avec photo, distance et horaires" },
-      { src: "/projects/compasssport-2.png", alt: "Onglet Carte : carte de Marseille avec les clubs de padel et de futsal en marqueurs" },
-      { src: "/projects/compasssport-3.png", alt: "Fiche du club Padel Marseille : photo, note, adresse, horaires, mini-carte et bouton Réserver en ligne" },
-      { src: "/projects/compasssport-4.png", alt: "Onglet Profil : clubs favoris, sport préféré, abonnement et réglages du compte" },
-      { src: "/projects/compasssport-5.png", alt: "Écran Mes stats : répartition des favoris entre padel et futsal, villes explorées" },
+      { src: "/projects/compasssport-1.webp", alt: "Onglet Clubs : recherche, filtres Padel et Futsal, cartes de clubs avec photo, distance et horaires" },
+      { src: "/projects/compasssport-2.webp", alt: "Onglet Carte : carte de Marseille avec les clubs de padel et de futsal en marqueurs" },
+      { src: "/projects/compasssport-3.webp", alt: "Fiche du club Padel Marseille : photo, note, adresse, horaires, mini-carte et bouton Réserver en ligne" },
+      { src: "/projects/compasssport-4.webp", alt: "Onglet Profil : clubs favoris, sport préféré, abonnement et réglages du compte" },
+      { src: "/projects/compasssport-5.webp", alt: "Écran Mes stats : répartition des favoris entre padel et futsal, villes explorées" },
     ],
     github: undefined, // TODO : lien GitHub
     demo: undefined, // TODO : { label: "Télécharger l'APK", href: "…" }

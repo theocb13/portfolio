@@ -39,6 +39,25 @@ details > summary::-webkit-details-marker {
   display: none;
 }
 
+/* Quadrillage discret derrière le héros */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgb(18 20 23 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(18 20 23 / 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
+}
+
+/* Défilement continu du bandeau des métiers */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 45s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -49,4 +68,10 @@ details > summary::-webkit-details-marker {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* Sections sous la ligne de flottaison : rendues seulement à l'approche (accélère le premier affichage) */
+.cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
 }
