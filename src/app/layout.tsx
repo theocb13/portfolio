@@ -1,8 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/inter";
-import "@fontsource-variable/bricolage-grotesque";
+import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/lib/site";
+
+// Polices auto-hébergées (sous-ensemble latin), préchargées par Next.js avec une police de secours ajustée.
+const inter = localFont({ src: "../fonts/inter.woff2", weight: "100 900", variable: "--font-inter", display: "swap" });
+const bricolage = localFont({
+  src: "../fonts/bricolage.woff2",
+  weight: "200 800",
+  variable: "--font-bricolage",
+  display: "swap",
+});
 
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
@@ -25,7 +33,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className="antialiased">
+    <html lang="fr" className={`${inter.variable} ${bricolage.variable} antialiased`}>
       <body className="min-h-screen">{children}</body>
     </html>
   );

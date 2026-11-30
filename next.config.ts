@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // Site d'une seule page : le CSS (Tailwind, ~20 Ko) est inliné dans le HTML pour supprimer la requête bloquante.
+    inlineCss: true,
+  },
   turbopack: {
     rules: {
       "*.css": {

@@ -32,7 +32,7 @@ function BrowserMock({ p }: { p: Project }) {
         <span className="truncate rounded-full bg-stone px-3 py-1 text-xs text-muted">{host}</span>
       </div>
       <div className="relative isolate aspect-[16/10]" style={{ background: p.theme.bg, color: p.theme.bg }}>
-        <Image src={p.photo.src} alt="" fill sizes="(min-width: 768px) 560px, 100vw" className="-z-10 object-cover" />
+        <Image src={p.photo.src} alt="" fill sizes="(min-width: 768px) 560px, 100vw" quality={60} className="-z-10 object-cover" />
         <div className="absolute inset-0 -z-10" style={{ background: `${p.theme.fg}a6` }} aria-hidden="true" />
         <div className="flex h-full flex-col justify-between p-5 md:p-7">
           <p className="font-serif text-lg font-semibold">{p.name}</p>
