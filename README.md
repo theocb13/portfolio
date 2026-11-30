@@ -11,6 +11,7 @@ Mon site professionnel : je crée des sites rapides et sur mesure pour les comme
 - Présentation et engagements (performance, délais, prix fixe)
 - **Réalisations** : les démos [Maison Sève](https://github.com/theocb13/demo-salon) (salon de coiffure), [Les Mies Dorées](https://github.com/theocb13/demo-boulangerie) (boulangerie), [Le Galet](https://github.com/theocb13/demo-restaurant) (restaurant) et [Ondin](https://github.com/theocb13/demo-artisan) (plombier chauffagiste)
 - **Offres et tarifs** : Vitrine, Complet et maintenance Sérénité
+- **Autres projets** : l'application mobile CompassSport (React Native, Expo, Supabase), présentée dans une maquette de téléphone
 - Méthode de travail en 4 étapes et FAQ
 - **Formulaire de contact** : ouvre la messagerie du visiteur avec le message pré-rempli, ou envoie directement l'email si une clé [Web3Forms](https://web3forms.com) est configurée
 

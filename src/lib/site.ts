@@ -96,6 +96,27 @@ export const projects: Project[] = [
   },
 ];
 
+export type SideProject = {
+  name: string;
+  kind: string;
+  summary: string;
+  features: string[];
+  stack: string[];
+  link?: { label: string; href: string };
+};
+
+// Projets personnels, présentés hors des démos clients.
+export const sideProjects: SideProject[] = [
+  {
+    name: "CompassSport",
+    kind: "Application mobile · projet personnel",
+    summary:
+      "Annuaire des clubs de padel et de futsal à Marseille : carte interactive, recherche, filtres avancés et tri par distance, fiches clubs avec horaires, comptes utilisateurs et abonnement avec réductions pour les moins de 26 ans.",
+    features: ["Carte interactive", "Géolocalisation", "Comptes et abonnement", "Statistiques"],
+    stack: ["React Native", "Expo", "Supabase", "Leaflet"],
+  },
+];
+
 export type Offer = {
   name: string;
   price: string;
