@@ -467,6 +467,10 @@ export default function Home() {
               <p className="font-display text-3xl font-bold">{site.brand}</p>
               <p className="text-sm text-muted">{site.role} · {site.area}</p>
             </div>
+            <div className="flex flex-col gap-4 md:items-end">
+              <a href="#contact" className="inline-flex w-fit items-center gap-2 rounded-full bg-ink px-6 py-3 font-semibold text-paper transition hover:bg-accent">
+                Demander un devis <Arrow />
+              </a>
             {socials.length > 0 && (
               <ul className="flex gap-6 text-sm">
                 {socials.map((s) => (
@@ -476,6 +480,7 @@ export default function Home() {
                 ))}
               </ul>
             )}
+            </div>
           </div>
           <p className="border-t border-ink/10 pt-6 text-xs leading-relaxed text-muted">
             © 2026 {site.brand}. Photos des démos : Unsplash —{" "}
