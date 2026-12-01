@@ -108,16 +108,16 @@ export const projects: Project[] = [
     kind: "Salon de coiffure",
     url: "https://demo-salon-pearl.vercel.app",
     repo: "https://github.com/theocb13/demo-salon",
-    headline: "Des coupes qui vous ressemblent.",
+    headline: "La coupe qui vous ressemble.",
     summary:
-      "Site vitrine pour un salon de coiffure : prestations et tarifs clairs, galerie, horaires en direct et prise de rendez-vous en ligne en quelques clics.",
-    features: ["Réservation en ligne", "Statut « ouvert maintenant »", "Grille tarifaire"],
+      "Un salon pensé comme un magazine de mode : index des prestations, diagnostic en 3 questions qui recommande un soin, créneaux de dernière minute et demande de rendez-vous en ligne.",
+    features: ["Diagnostic en 3 questions", "Demande de rendez-vous", "Carte cadeau"],
     photo: {
       src: u("photo-1633681926035-ec1ac984418a"),
       credit: "Benyamin Bohlouli",
       page: "https://unsplash.com/photos/_C-S7LqxHPw",
     },
-    theme: { bg: "#f7f3ee", fg: "#1c1a17", accent: "#9a4a2e" },
+    theme: { bg: "#efebe4", fg: "#121110", accent: "#c8381a" },
   },
   {
     slug: "boulangerie",
@@ -125,16 +125,16 @@ export const projects: Project[] = [
     kind: "Boulangerie artisanale",
     url: "https://demo-boulangerie-opal.vercel.app",
     repo: "https://github.com/theocb13/demo-boulangerie",
-    headline: "Le bon pain, chaque matin.",
+    headline: "Du pain chaud à chaque fournée.",
     summary:
-      "Site vitrine pour une boulangerie de quartier : produits de saison, horaires, et commande de gâteaux en ligne à retirer en boutique.",
-    features: ["Commande de gâteaux", "Carte des produits", "Horaires en direct"],
+      "Une boulangerie joyeuse comme un sachet de quartier : fournées du jour en direct, click & collect avec panier, pain du jour et commande de gâteaux à retirer en boutique.",
+    features: ["Fournées en direct", "Click & collect", "Commande de gâteaux"],
     photo: {
       src: u("photo-1704809940297-c8b0fe1c1028"),
       credit: "clement proust",
       page: "https://unsplash.com/photos/kdbaK6Q9G2U",
     },
-    theme: { bg: "#fbf7f0", fg: "#2b1d14", accent: "#a4511c" },
+    theme: { bg: "#fff5e1", fg: "#1f3b95", accent: "#d1401c" },
   },
   {
     slug: "restaurant",
@@ -142,16 +142,16 @@ export const projects: Project[] = [
     kind: "Bistrot méditerranéen",
     url: "https://demo-restaurant-lime.vercel.app",
     repo: "https://github.com/theocb13/demo-restaurant",
-    headline: "La mer dans l'assiette.",
+    headline: "La mer, le soir venu.",
     summary:
-      "Site pour un restaurant de quartier : carte filtrable (végétarien, sans gluten), réservation de table par service avec ajout à l'agenda, groupes et privatisation.",
-    features: ["Réservation de table", "Carte filtrable", "Service en direct"],
+      "Un bistrot de nuit au bord de l'eau : ardoise du jour, carte façon menu imprimé avec filtres et accords mets-vins, réservation de table par service, groupes et privatisation.",
+    features: ["Réservation de table", "Ardoise du jour", "Accords mets-vins"],
     photo: {
       src: u("photo-1766832255363-c9f060ade8b0"),
       credit: "Tanja Tepavac",
       page: "https://unsplash.com/photos/elegant-dining-tables-set-in-a-cozy-restaurant-interior-jSH-7IjJVsQ",
     },
-    theme: { bg: "#f6f1e7", fg: "#17201e", accent: "#1d5563" },
+    theme: { bg: "#efe7d6", fg: "#0c1a1d", accent: "#c9a25a" },
   },
   {
     slug: "artisan",
@@ -159,16 +159,16 @@ export const projects: Project[] = [
     kind: "Plombier chauffagiste",
     url: "https://demo-artisan-tau.vercel.app",
     repo: "https://github.com/theocb13/demo-artisan",
-    headline: "Le plombier qui arrive vite.",
+    headline: "Fuite ? Panne ? On arrive.",
     summary:
-      "Site pour un artisan du dépannage : disponibilité en direct, estimateur de prix, vérification de la zone d'intervention sur carte et demande de devis en 3 étapes.",
+      "Un dépanneur au style signalétique de chantier : choix du problème en un clic, estimateur de prix, disponibilité en direct, zone d'intervention et demande de devis en 3 étapes.",
     features: ["Estimateur de prix", "Zone d'intervention", "Devis en ligne"],
     photo: {
       src: u("photo-1676210134188-4c05dd172f89"),
       credit: "Timur Shakerzianov",
       page: "https://unsplash.com/photos/a-man-working-on-a-pipe-in-a-wall-c314Gh8dXAo",
     },
-    theme: { bg: "#f4f6f9", fg: "#0d1f33", accent: "#c2410c" },
+    theme: { bg: "#f1efe9", fg: "#111316", accent: "#ffd000" },
   },
 ];
 
