@@ -5,7 +5,7 @@ import ContactForm from "@/components/ContactForm";
 import PhoneMock from "@/components/PhoneMock";
 import { BrowserFrame, PhoneFrame, shot } from "@/components/Devices";
 import StickyCta from "@/components/StickyCta";
-import { about, comparison, faq, guarantees, legal, offers, pains, projects, sideProjects, site, steps, type Project } from "@/lib/site";
+import { about, comparison, faq, guarantees, legal, offers, options, pains, projects, sideProjects, site, steps, type Project } from "@/lib/site";
 
 function Check() {
   return (
@@ -134,7 +134,7 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     name: site.brand,
-    description: `${site.role} : création de sites web pour commerces, artisans et indépendants.`,
+    description: `${site.role} : sites web, applications mobiles et outils sur mesure pour commerces, artisans et indépendants.`,
     email: site.email,
     areaServed: site.area,
     address: { "@type": "PostalAddress", addressLocality: legal.city, addressCountry: "FR" },
@@ -165,8 +165,8 @@ export default function Home() {
                 <span className="inline-block -rotate-2 rounded-2xl border-2 border-ink bg-lime px-[0.14em] shadow-[4px_4px_0_var(--color-ink)]">clients.</span>
               </h1>
               <p className="max-w-xl text-lg leading-relaxed text-muted md:text-xl">
-                Je suis {site.name}, {site.role.toLowerCase()}. Je crée des sites simples, rapides et chaleureux pour les commerces, artisans et
-                indépendants : réservation en ligne, horaires, Google. Vous vous occupez de vos clients, je m&apos;occupe du reste.
+                Je suis {site.name}, {site.role.toLowerCase()}. Je crée des sites web, des applications mobiles et des outils sur mesure pour les
+                commerces, artisans et indépendants. Vous vous occupez de vos clients, je m&apos;occupe du reste.
               </p>
               <div className="flex flex-wrap gap-4">
                 <a href="#contact" className="btn-primary inline-flex min-h-14 items-center gap-2 rounded-2xl border-2 border-ink px-7 font-bold">
@@ -559,7 +559,7 @@ export default function Home() {
                   Des prix clairs, <Mark color="text-white">fixés à l&apos;avance.</Mark>
                 </>
               }
-              intro="Le prix du devis est le prix final. Paiement en deux fois : 30 % à la commande, le reste à la mise en ligne."
+              intro="Trois offres, un seul interlocuteur. Le prix du devis est le prix final, payé en deux fois : 30 % à la commande, le reste à la livraison."
             />
             <div className="grid items-stretch gap-8 lg:grid-cols-3 lg:gap-6">
               {offers.map((o) => (
@@ -567,8 +567,8 @@ export default function Home() {
                   key={o.name}
                   className={`sticker reveal relative flex flex-col gap-6 p-7 md:p-8 ${o.featured ? "bg-ink text-paper shadow-[6px_6px_0_var(--color-orange)] lg:-my-4 lg:-rotate-1 lg:py-12" : "bg-white"}`}
                 >
-                  {o.featured && (
-                    <span className="absolute -top-4 right-6 rotate-3 rounded-xl border-2 border-ink bg-lime px-3 py-1 text-sm font-bold text-ink">Le plus choisi</span>
+                  {o.badge && (
+                    <span className="absolute -top-4 right-6 rotate-3 rounded-xl border-2 border-ink bg-lime px-3 py-1 text-sm font-bold text-ink">{o.badge}</span>
                   )}
                   <h3 className="font-display text-2xl font-extrabold">{o.name}</h3>
                   <p className={o.featured ? "text-paper/85" : "text-muted"}>{o.pitch}</p>
@@ -588,10 +588,26 @@ export default function Home() {
                     href="#contact"
                     className={`mt-auto rounded-2xl border-2 px-6 py-3.5 text-center font-bold ${o.featured ? "btn-primary border-ink" : "border-ink bg-white transition-colors hover:bg-lime"}`}
                   >
-                    Choisir {o.name}
+                    {o.cta}
                   </a>
                 </article>
               ))}
+            </div>
+            <div className="mt-16 flex flex-col gap-5">
+              <h3 className="font-display text-2xl font-extrabold">En option</h3>
+              <div className="grid gap-6 md:grid-cols-2">
+                {options.map((o) => (
+                  <article key={o.name} className="sticker reveal flex flex-col gap-3 bg-white p-6 md:p-7">
+                    <div className="flex flex-col gap-1">
+                      <h4 className="font-display text-xl font-extrabold">{o.name}</h4>
+                      <p className="text-sm text-muted">
+                        {o.unit} <span className="font-display text-2xl font-extrabold text-ink">{o.price}</span>
+                      </p>
+                    </div>
+                    <p className="leading-relaxed text-muted">{o.text}</p>
+                  </article>
+                ))}
+              </div>
             </div>
             <ul className="mt-14 flex flex-wrap justify-center gap-3" aria-label="Mes engagements">
               {guarantees.map((g) => (

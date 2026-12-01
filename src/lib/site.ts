@@ -3,7 +3,7 @@
 export const site = {
   brand: "Théo.dev",
   name: "Théo",
-  role: "Développeur web freelance",
+  role: "Développeur web et mobile freelance",
   area: "Marseille et à distance",
   email: "theocb13@gmail.com",
   // Laisser vide ("") pour masquer un lien.
@@ -38,8 +38,8 @@ export const legal = {
 export const about = {
   title: "Un seul interlocuteur, du premier appel à la mise en ligne.",
   paragraphs: [
-    "Je suis Théo, développeur web freelance basé à Marseille. Je conçois et je code moi-même chaque site, du design jusqu'à la mise en ligne : pas de sous-traitance, pas de modèle tout fait.",
-    "J'utilise les mêmes outils que les grandes plateformes du web (React, Next.js) pour livrer des sites rapides, bien référencés et faciles à faire évoluer. En parallèle, je suis co-fondateur technique de CompassSport, une application mobile pour réserver un terrain de padel ou de futsal.",
+    "Je suis Théo, développeur web freelance basé à Marseille. Je conçois et je code moi-même chaque projet (site, application ou outil), du design jusqu'à la mise en ligne : pas de sous-traitance, pas de modèle tout fait.",
+    "J'utilise les mêmes outils que les grandes plateformes (React, Next.js, React Native) pour livrer des sites rapides, des applications publiées sur les stores et des outils faciles à faire évoluer. En parallèle, je suis co-fondateur technique de CompassSport, une application mobile pour réserver un terrain de padel ou de futsal.",
   ],
   values: [
     { title: "Sur mesure", text: "Un design pensé pour votre métier et votre clientèle, jamais un thème recyclé." },
@@ -81,9 +81,9 @@ export const comparison = {
 export const guarantees = [
   "Devis gratuit et sans engagement",
   "Prix fixe : le devis est le prix final",
-  "Maquette de la page d'accueil avant de lancer le développement",
+  "Maquette validée avant de lancer le développement",
   "Paiement en deux fois",
-  "Nom de domaine et code à votre nom",
+  "Code, nom de domaine et comptes à votre nom",
 ];
 
 const u = (id: string) => `https://images.unsplash.com/${id}`;
@@ -262,57 +262,80 @@ export type Offer = {
   unit?: string;
   pitch: string;
   items: string[];
+  cta: string;
+  badge?: string;
   featured?: boolean;
 };
 
+// Les 3 offres principales.
 export const offers: Offer[] = [
   {
-    name: "Vitrine",
+    name: "Site web",
     price: "490 €",
     unit: "à partir de",
-    pitch: "Une page soignée pour être trouvé et contacté.",
+    pitch: "Un site sur mesure pour être trouvé, rassurer et recevoir des demandes.",
     items: [
-      "Site une page sur mesure",
-      "Adapté mobile, rapide (100/100 Lighthouse)",
-      "Horaires, carte, contact",
-      "Référencement local de base",
-      "Livré en 2 semaines",
+      "Design sur mesure, adapté au mobile",
+      "Rapide : 100/100 visé sur Lighthouse",
+      "Horaires, carte, formulaire de contact",
+      "Réservation ou commande en ligne en option (dès 990 €)",
+      "En ligne en 2 à 3 semaines",
     ],
+    cta: "Parler de mon site",
   },
   {
-    name: "Complet",
-    price: "990 €",
+    name: "Application mobile",
+    price: "3 500 €",
     unit: "à partir de",
-    pitch: "Votre activité en ligne, réservations et commandes incluses.",
+    pitch: "Une vraie application iPhone et Android, publiée sur l'App Store et Google Play.",
     items: [
-      "Tout de l'offre Vitrine",
-      "Jusqu'à 5 pages",
-      "Réservation ou commande en ligne",
-      "Fiche Google Business optimisée",
-      "Formation pour modifier vos contenus",
+      "Une seule base de code pour iOS et Android (React Native)",
+      "Builds de production et publication sur les stores",
+      "Notifications push",
+      "Comptes clients, fidélité, réservations…",
+      "Accompagnement jusqu'à la validation par Apple et Google",
     ],
+    cta: "Parler de mon application",
+    badge: "App Store + Google Play",
     featured: true,
   },
   {
-    name: "Sérénité",
-    price: "29 €",
-    unit: "par mois",
-    pitch: "Je m'occupe de tout, vous vous occupez de vos clients.",
+    name: "Outil sur mesure",
+    price: "1 500 €",
+    unit: "à partir de",
+    pitch: "Un outil interne qui remplace les tableaux Excel, les carnets et les allers-retours par SMS.",
     items: [
-      "Hébergement et nom de domaine",
-      "Mises à jour et sauvegardes",
-      "Petites modifications incluses",
-      "Réponse sous 48 h",
-      "Sans engagement",
+      "Gestion des commandes",
+      "Planning et rendez-vous de l'équipe",
+      "Suivi du stock",
+      "Espace client sécurisé",
+      "Automatisations : rappels, emails, devis et factures",
     ],
+    cta: "Parler de mon outil",
+  },
+];
+
+// Options, à ajouter à n'importe quelle offre.
+export const options = [
+  {
+    name: "Visibilité locale",
+    price: "190 €",
+    unit: "à partir de",
+    text: "Fiche Google Business optimisée, QR code pour récolter des avis, référencement local pour sortir quand on cherche votre métier près de chez vous.",
+  },
+  {
+    name: "Maintenance et hébergement",
+    price: "29 €",
+    unit: "par mois, à partir de",
+    text: "Hébergement, nom de domaine, mises à jour, sauvegardes et petites modifications. Réponse sous 48 h, sans engagement.",
   },
 ];
 
 export const steps = [
-  { title: "On échange", text: "Un appel de 30 minutes, gratuit, pour comprendre votre activité et vos objectifs." },
-  { title: "Je propose", text: "Un devis clair au prix fixe et une maquette de la page d'accueil sous 5 jours." },
+  { title: "On échange", text: "Un appel ou un rendez-vous de 30 minutes, gratuit, pour comprendre votre activité et vos objectifs." },
+  { title: "Je propose", text: "Un devis clair au prix fixe et une première maquette sous 5 jours." },
   { title: "Je construis", text: "Vous suivez l'avancement sur un lien privé et donnez votre avis à chaque étape." },
-  { title: "On met en ligne", text: "Mise en ligne, nom de domaine, Google : tout est prêt, et je reste disponible." },
+  { title: "On met en ligne", text: "Mise en ligne du site, publication de l'appli sur les stores : tout est prêt, et je reste disponible." },
 ];
 
 export const faq = [
@@ -321,8 +344,12 @@ export const faq = [
     a: "Pas du tout. Je m'occupe de la technique (hébergement, nom de domaine, mises à jour) et je vous explique tout simplement. Vous n'avez qu'à me fournir vos textes et photos, et je peux vous aider à les rédiger.",
   },
   {
-    q: "Combien de temps faut-il pour avoir mon site ?",
-    a: `En général ${site.delay} entre notre premier échange et la mise en ligne, selon la taille du projet et la rapidité des retours.`,
+    q: "Combien de temps faut-il ?",
+    a: `En général ${site.delay} pour un site. Comptez plutôt 6 à 10 semaines pour une application mobile ou un outil sur mesure, selon les fonctionnalités. Le délai exact est écrit dans le devis.`,
+  },
+  {
+    q: "Mon application sera-t-elle vraiment sur l'App Store et Google Play ?",
+    a: "Oui. Je livre une application native, compilée pour la production, et je m'occupe de la publication et de la validation par Apple et Google. Elle est publiée sur votre propre compte développeur : comptez 99 $ par an chez Apple et 25 $ une seule fois chez Google, payés directement à eux.",
   },
   {
     q: "Le site m'appartient-il ?",
@@ -330,10 +357,10 @@ export const faq = [
   },
   {
     q: "Pourrai-je modifier mes horaires ou mes tarifs moi-même ?",
-    a: "Oui avec l'offre Complet, qui inclut une courte formation. Avec la formule Sérénité, il suffit de m'envoyer un message.",
+    a: "Oui si vous le souhaitez : je prévois un espace pour modifier vos contenus et une courte formation. Avec l'option maintenance, il suffit de m'envoyer un message.",
   },
   {
     q: "Comment se passe le paiement ?",
-    a: "30 % à la signature du devis, le reste à la mise en ligne. Pas de mauvaise surprise : le prix du devis est le prix final.",
+    a: "30 % à la signature du devis, le reste à la livraison. Pas de mauvaise surprise : le prix du devis est le prix final.",
   },
 ];

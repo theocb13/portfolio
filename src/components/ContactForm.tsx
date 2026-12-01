@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 // Sinon, le formulaire ouvre le logiciel de messagerie du visiteur avec le message pré-rempli.
 const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
 
-const projectTypes = ["Site vitrine", "Site avec réservation ou commande", "Refonte d'un site existant", "Autre"];
+const projectTypes = ["Site web", "Application mobile", "Outil sur mesure", "Refonte d'un site existant", "Autre"];
 
 type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 
