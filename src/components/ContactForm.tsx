@@ -12,7 +12,7 @@ const projectTypes = ["Site vitrine", "Site avec réservation ou commande", "Ref
 type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 
 const field =
-  "w-full rounded-2xl border border-ink/15 bg-white px-4 py-3.5 text-base outline-none transition-colors placeholder:text-muted/70 focus:border-accent focus:ring-2 focus:ring-accent/20";
+  "w-full rounded-xl border-2 border-ink/15 bg-paper px-4 py-3.5 text-base outline-none transition-colors placeholder:text-muted/70 focus:border-accent focus:ring-2 focus:ring-accent/20";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -64,7 +64,7 @@ export default function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div role="status" className="flex flex-col gap-3 rounded-3xl bg-white p-8">
+      <div role="status" className="sticker flex flex-col gap-3 bg-white p-8">
         <p className="font-display text-3xl font-bold">Merci, c&apos;est bien reçu !</p>
         <p className="text-lg text-muted">Je vous réponds sous 24 h ouvrées avec mes premières questions.</p>
       </div>
@@ -72,7 +72,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-5 rounded-3xl bg-white p-6 md:p-8">
+    <form onSubmit={onSubmit} className="sticker flex flex-col gap-5 bg-white p-6 md:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="flex flex-col gap-2 font-medium">
           Votre nom
@@ -93,7 +93,7 @@ export default function ContactForm() {
           {projectTypes.map((t, i) => (
             <label key={t} className="cursor-pointer">
               <input type="radio" name="type" value={t} defaultChecked={i === 0} className="peer sr-only" />
-              <span className="block rounded-full border border-ink/15 px-4 py-2.5 text-[15px] transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent hover:border-ink/40">
+              <span className="block rounded-xl border-2 border-ink/15 px-4 py-2.5 text-[15px] transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent hover:border-ink/40">
                 {t}
               </span>
             </label>
@@ -116,7 +116,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="rounded-full bg-accent px-7 py-4 text-lg font-semibold text-white transition-colors hover:bg-accent-dark disabled:opacity-60"
+        className="btn-primary rounded-2xl px-7 py-4 text-lg font-bold disabled:opacity-60"
       >
         {status === "sending" ? "Envoi…" : "Envoyer ma demande"}
       </button>
