@@ -69,7 +69,7 @@ export const comparison = {
   columns: ["Créateur de site en ligne", "Agence", "Avec moi"],
   rows: [
     { label: "Design", values: ["Modèle partagé avec des milliers de sites", "Sur mesure", "Sur mesure"] },
-    { label: "Prix", values: ["Abonnement tant que le site existe", "Élevé", "Prix fixe, dès 490 €"] },
+    { label: "Prix", values: ["Abonnement tant que le site existe", "Élevé", "Prix fixe, dès 390 €"] },
     { label: "Interlocuteur", values: ["Vous, seul", "Chef de projet", "Le développeur, directement"] },
     { label: "Vitesse du site", values: ["Variable", "Variable", "Optimisée et mesurée"] },
     { label: "Le site vous appartient", values: ["Non", "Selon le contrat", "Oui, code et domaine"] },
@@ -271,21 +271,21 @@ export type Offer = {
 export const offers: Offer[] = [
   {
     name: "Site web",
-    price: "490 €",
+    price: "390 €",
     unit: "à partir de",
     pitch: "Un site sur mesure pour être trouvé, rassurer et recevoir des demandes.",
     items: [
       "Design sur mesure, adapté au mobile",
       "Rapide : 100/100 visé sur Lighthouse",
       "Horaires, carte, formulaire de contact",
-      "Réservation ou commande en ligne en option (dès 990 €)",
+      "Réservation ou commande en ligne en option (dès 790 €)",
       "En ligne en 2 à 3 semaines",
     ],
     cta: "Parler de mon site",
   },
   {
     name: "Application mobile",
-    price: "3 500 €",
+    price: "1 900 €",
     unit: "à partir de",
     pitch: "Une vraie application iPhone et Android, publiée sur l'App Store et Google Play.",
     items: [
@@ -301,7 +301,7 @@ export const offers: Offer[] = [
   },
   {
     name: "Outil sur mesure",
-    price: "1 500 €",
+    price: "800 €",
     unit: "à partir de",
     pitch: "Un outil interne qui remplace les tableaux Excel, les carnets et les allers-retours par SMS.",
     items: [
@@ -314,6 +314,13 @@ export const offers: Offer[] = [
     cta: "Parler de mon outil",
   },
 ];
+
+// Offre de lancement, affichée au-dessus des offres. Mettre active à false pour la masquer.
+export const launchOffer = {
+  active: true,
+  title: "Offre de lancement : -20 % pour mes 3 premiers clients",
+  text: "En échange, vous me laissez un avis honnête une fois votre projet livré.",
+};
 
 // Options, à ajouter à n'importe quelle offre.
 export const options = [

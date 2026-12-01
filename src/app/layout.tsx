@@ -18,10 +18,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(host ? `https://${host}` : "http://localhost:3000"),
   title: `${site.brand} — Création de sites web pour commerces et artisans à Marseille`,
   description:
-    "Développeur web freelance à Marseille : sites vitrines rapides et sur mesure pour commerces, artisans et indépendants. Réservation et commande en ligne, prix fixes dès 490 €.",
+    "Développeur web et mobile freelance à Marseille : sites web, applications mobiles et outils sur mesure pour commerces, artisans et indépendants. Prix fixes dès 390 €.",
   openGraph: {
     title: `${site.brand} — Sites web pour commerces et artisans`,
-    description: "Des sites rapides, beaux et simples à gérer, livrés en 2 à 3 semaines. Prix fixes dès 490 €.",
+    description: "Des sites rapides, beaux et simples à gérer, livrés en 2 à 3 semaines. Prix fixes dès 390 €.",
     locale: "fr_FR",
     type: "website",
   },

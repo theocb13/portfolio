@@ -5,7 +5,7 @@ import ContactForm from "@/components/ContactForm";
 import PhoneMock from "@/components/PhoneMock";
 import { BrowserFrame, PhoneFrame, shot } from "@/components/Devices";
 import StickyCta from "@/components/StickyCta";
-import { about, comparison, faq, guarantees, legal, offers, options, pains, projects, sideProjects, site, steps, type Project } from "@/lib/site";
+import { about, comparison, faq, guarantees, launchOffer, legal, offers, options, pains, projects, sideProjects, site, steps, type Project } from "@/lib/site";
 
 function Check() {
   return (
@@ -108,7 +108,7 @@ const painIcons = [
 const painColors = ["bg-sky", "bg-rose", "bg-mint"];
 
 const proofs = [
-  { value: "Prix fixe", label: "dès 490 €" },
+  { value: "Prix fixe", label: "dès 390 €" },
   { value: site.delay, label: "pour être en ligne" },
   { value: "4 démos", label: "à tester" },
 ];
@@ -561,6 +561,18 @@ export default function Home() {
               }
               intro="Trois offres, un seul interlocuteur. Le prix du devis est le prix final, payé en deux fois : 30 % à la commande, le reste à la livraison."
             />
+            {launchOffer.active && (
+              <div className="sticker reveal mb-12 flex flex-col gap-4 bg-lime p-6 sm:flex-row sm:items-center md:p-7 lg:-rotate-[0.6deg]">
+                <Sparkle className="size-10 shrink-0 text-ink" />
+                <div className="flex flex-col gap-1">
+                  <p className="font-display text-xl font-extrabold md:text-2xl">{launchOffer.title}</p>
+                  <p className="leading-relaxed">{launchOffer.text}</p>
+                </div>
+                <a href="#contact" className="shrink-0 rounded-2xl border-2 border-ink bg-white px-5 py-3 text-center font-bold transition-colors hover:bg-ink hover:text-paper sm:ml-auto">
+                  J&apos;en profite
+                </a>
+              </div>
+            )}
             <div className="grid items-stretch gap-8 lg:grid-cols-3 lg:gap-6">
               {offers.map((o) => (
                 <article

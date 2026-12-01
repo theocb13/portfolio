@@ -24,7 +24,7 @@ export default function OpengraphImage() {
             </span>
           </div>
           <div style={{ fontSize: 30, color: "rgba(245,244,240,0.75)", display: "flex" }}>
-            {`${site.role} · ${site.area} · Dès 490 €`}
+            {`${site.role} · ${site.area} · Dès 390 €`}
           </div>
         </div>
       </div>
