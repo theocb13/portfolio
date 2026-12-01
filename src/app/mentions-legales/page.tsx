@@ -10,8 +10,11 @@ export default function MentionsLegales() {
   const editor = [
     legal.fullName,
     legal.status,
-    legal.siret && `SIRET : ${legal.siret}`,
-    legal.city && `Basé à ${legal.city}`,
+    legal.siren && `SIREN : ${legal.siren}`,
+    legal.ape && `Code APE : ${legal.ape}`,
+    legal.register,
+    legal.address && `Adresse : ${legal.address}`,
+    legal.vat,
   ].filter(Boolean);
 
   return (

@@ -4,7 +4,7 @@ export const site = {
   brand: "Théo.dev",
   name: "Théo",
   role: "Développeur web freelance",
-  area: "Toulon et à distance",
+  area: "Marseille et à distance",
   email: "theocb13@gmail.com",
   // Laisser vide ("") pour masquer un lien.
   links: {
@@ -19,10 +19,14 @@ export const site = {
 
 // Informations légales (page /mentions-legales). Laisser vide ce qui n'est pas encore connu : la ligne est masquée.
 export const legal = {
-  fullName: "", // TODO : nom et prénom
-  status: "", // TODO : ex. « Entrepreneur individuel (micro-entreprise) »
-  siret: "", // TODO
-  city: "Toulon",
+  fullName: "Théo Collard Bovy",
+  status: "Entrepreneur individuel (EI)",
+  siren: "133 559 450",
+  ape: "62.01Z (programmation informatique)",
+  register: "Immatriculé au Registre national des entreprises (RNE) le 30 novembre 2026",
+  address: "10 boulevard des Marguerites, 13012 Marseille, France",
+  vat: "TVA non applicable, article 293 B du Code général des impôts",
+  city: "Marseille",
   host: {
     name: "Vercel Inc.",
     address: "440 N Barranca Ave #4133, Covina, CA 91723, États-Unis",
@@ -34,13 +38,13 @@ export const legal = {
 export const about = {
   title: "Un seul interlocuteur, du premier appel à la mise en ligne.",
   paragraphs: [
-    "Je suis Théo, développeur web freelance basé à Toulon. Je conçois et je code moi-même chaque site, du design jusqu'à la mise en ligne : pas de sous-traitance, pas de modèle tout fait.",
+    "Je suis Théo, développeur web freelance basé à Marseille. Je conçois et je code moi-même chaque site, du design jusqu'à la mise en ligne : pas de sous-traitance, pas de modèle tout fait.",
     "J'utilise les mêmes outils que les grandes plateformes du web (React, Next.js) pour livrer des sites rapides, bien référencés et faciles à faire évoluer. En parallèle, je suis co-fondateur technique de CompassSport, une application mobile pour réserver un terrain de padel ou de futsal.",
   ],
   values: [
     { title: "Sur mesure", text: "Un design pensé pour votre métier et votre clientèle, jamais un thème recyclé." },
     { title: "Sans jargon", text: "Des explications simples et des choix argumentés. Vous savez toujours où en est votre site." },
-    { title: "Proche de vous", text: "Basé à Toulon, je travaille aussi à distance, et je reste joignable après la mise en ligne." },
+    { title: "Proche de vous", text: "Basé à Marseille, je travaille aussi à distance, et je reste joignable après la mise en ligne." },
   ],
 };
 
