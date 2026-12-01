@@ -85,7 +85,7 @@ export default function ContactForm() {
       </div>
       <label className="flex flex-col gap-2 font-medium">
         Votre activité <span className="sr-only">(facultatif)</span>
-        <input name="business" autoComplete="organization" placeholder="Ex. : fleuriste à Toulon" className={field} />
+        <input name="business" autoComplete="organization" placeholder="Ex. : fleuriste à Marseille" className={field} />
       </label>
       <fieldset className="flex flex-col gap-3">
         <legend className="mb-2 font-medium">Votre projet</legend>
