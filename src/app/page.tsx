@@ -25,8 +25,7 @@ function Arrow() {
 
 function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
   return (
-    <p className={`flex items-center gap-2.5 text-sm font-semibold tracking-[0.14em] uppercase ${dark ? "text-lime" : "text-accent"}`}>
-      <span className={`h-px w-8 ${dark ? "bg-lime" : "bg-accent"}`} aria-hidden="true" />
+    <p className={`w-fit rounded-xl px-3.5 py-1.5 text-sm font-bold ${dark ? "bg-white/10 text-lime" : "bg-peach text-accent-dark"}`}>
       {children}
     </p>
   );
@@ -64,10 +63,12 @@ function Gauge({ value, label }: { value: number; label: string }) {
 }
 
 const proofs = [
-  { value: "4", label: "Sites de démonstration en ligne" },
-  { value: site.delay, label: "De l'idée à la mise en ligne" },
-  { value: "Prix fixe", label: "Devis clair, sans surprise" },
+  { value: "Prix fixe", label: "dès 490 €" },
+  { value: site.delay, label: "pour être en ligne" },
+  { value: "4 démos", label: "à tester" },
 ];
+
+const tileBg = ["bg-mint", "bg-peach", "bg-rose", "bg-sky"];
 
 const trades = ["Coiffeurs", "Boulangeries", "Restaurants", "Plombiers", "Fleuristes", "Instituts de beauté", "Garages", "Cavistes", "Électriciens", "Cafés"];
 
@@ -78,8 +79,8 @@ export default function Home() {
     { label: "Malt", href: site.links.malt },
   ].filter((s) => s.href);
 
-  const heroDesktop = projects.find((p) => p.slug === "restaurant")!;
-  const heroMobile = projects.find((p) => p.slug === "salon")!;
+  // Démos des tuiles du héros : une sur ordinateur, deux sur téléphone.
+  const tiles = ["artisan", "salon", "restaurant"].map((slug) => projects.find((p) => p.slug === slug)!);
   const cs = sideProjects[0];
 
   // Données structurées pour Google (entreprise locale).
@@ -100,69 +101,58 @@ export default function Home() {
       <Header />
 
       <main id="top">
-        {/* Héros */}
+        {/* Héros : titre surligné à gauche, démos en tuiles de couleur à droite */}
         <section className="relative isolate overflow-hidden">
-          <div className="hero-grid absolute inset-0 -z-10" aria-hidden="true" />
-          <div className="absolute -top-40 right-[-10%] -z-10 hidden size-[38rem] rounded-full bg-accent/15 blur-3xl md:block" aria-hidden="true" />
-          <div className="absolute top-60 left-[-15%] -z-10 hidden size-[28rem] rounded-full bg-lime/40 blur-3xl md:block" aria-hidden="true" />
-
-          <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 pt-14 pb-16 md:px-8 md:pt-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pb-24">
-            <div className="flex flex-col gap-8">
-              <p className="flex w-fit items-center gap-2.5 rounded-full border border-ink/10 bg-white px-4 py-2 text-sm font-medium">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-10 pb-16 md:px-8 md:pt-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pb-24">
+            <div className="flex flex-col gap-7">
+              <p className="flex w-fit items-center gap-2.5 rounded-xl bg-peach px-3.5 py-2 text-sm font-semibold text-accent-dark">
                 <span className="relative flex size-2.5" aria-hidden="true">
                   <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60" />
                   <span className="relative inline-flex size-2.5 rounded-full bg-emerald-600" />
                 </span>
-                Disponible pour de nouveaux projets · {site.area}
+                Disponible · {site.area}
               </p>
-              <h1 className="font-display text-5xl leading-[1.02] font-bold tracking-tight md:text-7xl">
+              <h1 className="font-display text-5xl leading-[1.02] font-extrabold tracking-tight md:text-7xl">
                 Des sites web qui font venir des{" "}
-                <span className="relative whitespace-nowrap">
-                  <span className="absolute inset-x-[-0.08em] bottom-[0.08em] -z-10 h-[0.38em] bg-lime" aria-hidden="true" />
-                  clients.
-                </span>
+                <span className="rounded-2xl bg-lime px-[0.12em] whitespace-nowrap [box-decoration-break:clone]">clients.</span>
               </h1>
               <p className="max-w-xl text-lg leading-relaxed text-muted md:text-xl">
-                Je suis {site.name}, {site.role.toLowerCase()}. Je crée des sites rapides et sur mesure pour les commerces, artisans et
-                indépendants : réservation en ligne, horaires, référencement local. Vous vous concentrez sur votre métier, je m&apos;occupe du reste.
+                Je suis {site.name}, {site.role.toLowerCase()}. Je crée des sites simples, rapides et chaleureux pour les commerces, artisans et
+                indépendants : réservation en ligne, horaires, Google. Vous vous occupez de vos clients, je m&apos;occupe du reste.
               </p>
               <div className="flex flex-wrap gap-3">
-                <a href="#contact" className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-4 font-semibold text-white shadow-[0_12px_30px_-10px_rgba(43,68,214,0.7)] transition hover:-translate-y-0.5 hover:bg-accent-dark">
+                <a href="#contact" className="btn-primary inline-flex min-h-14 items-center gap-2 rounded-2xl px-7 font-bold">
                   Demander un devis gratuit <Arrow />
                 </a>
-                <a href="#realisations" className="rounded-full border border-ink/15 bg-white px-7 py-4 font-semibold transition hover:border-ink/40">
-                  Voir mes réalisations
+                <a href="#realisations" className="inline-flex min-h-14 items-center rounded-2xl border-2 border-ink bg-white px-7 font-bold transition hover:bg-peach">
+                  Voir les démos
                 </a>
               </div>
-              <ul className="grid grid-cols-3 gap-4 border-t border-ink/10 pt-8">
+              <ul className="flex flex-wrap gap-x-7 gap-y-2 text-[15px] text-muted">
                 {proofs.map((p) => (
-                  <li key={p.label} className="flex flex-col gap-1">
-                    <p className="font-display text-2xl font-bold tracking-tight md:text-3xl">{p.value}</p>
-                    <p className="text-sm leading-snug text-muted">{p.label}</p>
+                  <li key={p.label}>
+                    <strong className="font-bold text-ink">{p.value}</strong> {p.label}
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Visuel : une démo sur ordinateur et une sur téléphone */}
-            <div className="relative mx-auto w-full max-w-xl pb-10 lg:max-w-none" aria-hidden="true">
-              <div className="rotate-[-1.5deg] lg:translate-x-4">
-                <BrowserFrame src={shot(heroDesktop.slug, "desktop")} host={new URL(heroDesktop.url).host} sizes="(min-width: 1024px) 560px, 80vw" fallback={<Poster p={heroDesktop} />} />
-              </div>
-              <PhoneFrame src={shot(heroMobile.slug, "mobile")} sizes="170px" className="absolute -bottom-2 -left-2 w-[34%] max-w-[170px] rotate-[3deg] sm:left-[-1.5rem]" />
-              <div className="absolute top-[18%] -right-2 hidden items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-[0_20px_40px_-15px_rgba(18,20,23,0.35)] ring-1 ring-ink/5 sm:flex lg:-right-6">
-                <span className="grid size-9 place-items-center rounded-full bg-emerald-100 text-emerald-700">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                </span>
-                <span className="flex flex-col">
-                  <span className="text-sm font-semibold">Nouvelle réservation</span>
-                  <span className="text-xs text-muted">Table pour 4 · vendredi 20 h</span>
-                </span>
-              </div>
-              <div className="absolute right-6 -bottom-1 flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-paper shadow-lg">
-                <span className="grid size-6 place-items-center rounded-full bg-lime text-xs font-bold text-ink">✓</span>
-                Adapté au mobile
-              </div>
+            {/* Visuel : les démos en tuiles colorées */}
+            <div className="grid grid-cols-2 gap-3.5" aria-hidden="true">
+              <a href="#realisations" tabIndex={-1} className="col-span-2 rounded-[1.75rem] bg-sky p-3.5 transition-transform duration-300 hover:-translate-y-1 md:p-4">
+                <BrowserFrame src={shot(tiles[0].slug, "desktop")} host={new URL(tiles[0].url).host} sizes="(min-width: 1024px) 520px, 90vw" fallback={<Poster p={tiles[0]} />} />
+              </a>
+              {tiles.slice(1, 3).map((p, i) => (
+                <a
+                  key={p.slug}
+                  href="#realisations"
+                  tabIndex={-1}
+                  className={`relative h-52 overflow-hidden rounded-[1.75rem] transition-transform duration-300 hover:-translate-y-1 md:h-64 ${i === 0 ? "bg-mint" : "bg-rose"}`}
+                >
+                  <PhoneFrame src={shot(p.slug, "mobile")} sizes="150px" className={`mx-auto mt-6 w-[52%] max-w-[150px] ${i === 0 ? "-rotate-[4deg]" : "rotate-[4deg]"}`} />
+                  <span className="absolute bottom-3 left-3 rounded-xl bg-white px-3 py-1.5 text-sm font-bold">{p.name}</span>
+                </a>
+              ))}
             </div>
           </div>
         </section>
@@ -224,8 +214,7 @@ export default function Home() {
                 return (
                   <article
                     key={p.name}
-                    className="group grid items-center gap-10 overflow-hidden rounded-[2rem] px-5 py-10 md:px-10 md:py-14 lg:grid-cols-2 lg:gap-14"
-                    style={{ background: p.theme.bg }}
+                    className={`group grid items-center gap-10 overflow-hidden rounded-[2rem] px-5 py-10 md:px-10 md:py-14 lg:grid-cols-2 lg:gap-14 ${tileBg[i % tileBg.length]}`}
                   >
                     <a href={p.url} tabIndex={-1} aria-hidden="true" className={`relative block pb-8 ${flip ? "lg:order-2" : ""}`}>
                       <div className="transition-transform duration-500 group-hover:-translate-y-1.5">
@@ -239,27 +228,26 @@ export default function Home() {
                         />
                       )}
                     </a>
-                    <div className="flex flex-col gap-4" style={{ color: p.theme.fg }}>
+                    <div className="flex flex-col gap-4">
                       <p className="flex items-center gap-3 text-sm font-semibold">
-                        <span className="font-display text-base" style={{ color: p.theme.accent }}>0{i + 1}</span>
+                        <span className="grid size-8 place-items-center rounded-full bg-ink font-display text-sm text-paper">{i + 1}</span>
                         <span>{p.kind} · démo</span>
                       </p>
                       <h3 className="font-display text-4xl font-bold tracking-tight md:text-5xl">{p.name}</h3>
                       <p className="text-lg leading-relaxed opacity-80">{p.summary}</p>
                       <ul className="flex flex-wrap gap-2" aria-label="Fonctionnalités">
                         {p.features.map((f) => (
-                          <li key={f} className="rounded-full bg-white/80 px-3.5 py-1.5 text-sm ring-1 ring-black/5">{f}</li>
+                          <li key={f} className="rounded-xl bg-white px-3.5 py-1.5 text-sm font-medium">{f}</li>
                         ))}
                       </ul>
                       <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-3">
                         <a
                           href={p.url}
-                          className="inline-flex min-h-12 items-center gap-2 rounded-full px-6 font-semibold text-white transition hover:-translate-y-0.5"
-                          style={{ background: p.theme.fg }}
+                          className="inline-flex min-h-12 items-center gap-2 rounded-2xl bg-ink px-6 font-bold text-paper transition hover:-translate-y-0.5"
                         >
                           Voir le site <Arrow />
                         </a>
-                        <a href={p.repo} className="inline-flex items-center gap-1.5 font-semibold opacity-80 hover:opacity-100">
+                        <a href={p.repo} className="inline-flex items-center gap-1.5 font-semibold hover:underline">
                           Code source <Arrow />
                         </a>
                       </div>
@@ -527,8 +515,8 @@ export default function Home() {
                   </ul>
                   <a
                     href="#contact"
-                    className={`mt-auto rounded-full px-6 py-3.5 text-center font-semibold transition-colors ${
-                      o.featured ? "bg-lime text-ink hover:bg-white" : "bg-ink text-paper hover:bg-accent"
+                    className={`mt-auto rounded-2xl px-6 py-3.5 text-center font-semibold transition-colors ${
+                      o.featured ? "bg-orange text-ink hover:bg-lime" : "bg-ink text-paper hover:bg-accent"
                     }`}
                   >
                     Choisir {o.name}
@@ -598,7 +586,7 @@ export default function Home() {
               <div className="flex flex-col gap-6">
                 <Eyebrow dark>Contact</Eyebrow>
                 <h2 className="font-display text-4xl font-bold tracking-tight md:text-6xl">Parlons de votre projet.</h2>
-                <p className="text-lg leading-relaxed text-white/85">
+                <p className="text-lg leading-relaxed text-white">
                   Dites-m&apos;en un peu plus sur votre activité. Je vous réponds sous 24 h ouvrées avec un premier avis et, si vous le souhaitez,
                   un créneau pour en discuter.
                 </p>
@@ -612,7 +600,7 @@ export default function Home() {
                 </ul>
                 <address className="flex flex-col gap-1 text-lg not-italic">
                   <a href={`mailto:${site.email}`} className="font-semibold underline-offset-4 hover:underline">{site.email}</a>
-                  <span className="text-white/80">{site.area}</span>
+                  <span className="text-white">{site.area}</span>
                 </address>
               </div>
               <div className="rounded-3xl text-ink shadow-[0_40px_80px_-30px_rgba(0,0,0,0.5)]">
@@ -631,7 +619,7 @@ export default function Home() {
               <p className="text-sm text-muted">{site.role} · {site.area}</p>
             </div>
             <div className="flex flex-col gap-4 md:items-end">
-              <a href="#contact" className="inline-flex w-fit items-center gap-2 rounded-full bg-ink px-6 py-3 font-semibold text-paper transition hover:bg-accent">
+              <a href="#contact" className="btn-primary inline-flex w-fit items-center gap-2 rounded-2xl px-6 py-3 font-bold">
                 Demander un devis <Arrow />
               </a>
             {socials.length > 0 && (

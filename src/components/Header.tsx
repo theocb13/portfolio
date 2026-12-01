@@ -30,7 +30,7 @@ export default function Header() {
               {l.label}
             </a>
           ))}
-          <a href="#contact" className="rounded-full bg-ink px-5 py-3 text-paper transition-colors hover:bg-accent">
+          <a href="#contact" className="rounded-2xl bg-ink px-5 py-3 text-paper transition-colors hover:bg-accent">
             Demander un devis
           </a>
         </nav>
@@ -63,7 +63,7 @@ export default function Header() {
           <a
             href="#contact"
             onClick={() => setOpen(false)}
-            className="mt-2 block rounded-full bg-ink px-5 py-3 text-center font-medium text-paper"
+            className="mt-2 block rounded-2xl bg-ink px-5 py-3 text-center font-medium text-paper"
           >
             Demander un devis
           </a>

@@ -1,13 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f5f4f0;
-  --color-stone: #e9e7e0;
-  --color-ink: #121417;
-  --color-muted: #555a61;
-  --color-accent: #2b44d6;
-  --color-accent-dark: #1f33a8;
-  --color-lime: #d6f264;
+  --color-paper: #fffaf3;
+  --color-stone: #f6ecdf;
+  --color-ink: #2a1f17;
+  --color-muted: #6b5d52;
+  --color-accent: #c2410c;
+  --color-accent-dark: #9a3412;
+  --color-lime: #ffd166;
+  --color-orange: #ff6b3d;
+  --color-orange-dark: #c9471f;
+  --color-peach: #ffe3c2;
+  --color-sky: #c8e6ff;
+  --color-mint: #d9f5c5;
+  --color-rose: #ffd9e4;
 }
 
 @theme inline {
@@ -42,8 +48,8 @@ details > summary::-webkit-details-marker {
 /* Quadrillage discret derrière le héros */
 .hero-grid {
   background-image:
-    linear-gradient(to right, rgb(18 20 23 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(18 20 23 / 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgb(42 31 23 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(42 31 23 / 0.05) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
 }
@@ -81,4 +87,16 @@ details > summary::-webkit-details-marker {
     linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
   background-size: 40px 40px;
+}
+
+/* Bouton principal : orange avec un petit relief */
+.btn-primary {
+  background: var(--color-orange);
+  color: var(--color-ink);
+  box-shadow: 0 5px 0 var(--color-orange-dark);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn-primary:hover {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 var(--color-orange-dark);
 }
