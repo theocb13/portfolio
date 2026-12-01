@@ -95,6 +95,8 @@ export type Project = {
   features: string[];
   photo: { src: string; credit: string; page: string };
   theme: { bg: string; fg: string; accent: string };
+  // Ambiance du panneau plein écran sur la page d'accueil : fond, texte et formes en dégradé.
+  scene: { bg: string; fg: string; from: string; to: string; shape: "circle" | "triangle" | "hexagon" | "octagon" | "pill" };
 };
 
 export const projects: Project[] = [
@@ -114,6 +116,7 @@ export const projects: Project[] = [
       page: "https://unsplash.com/photos/_C-S7LqxHPw",
     },
     theme: { bg: "#f7f3ee", fg: "#1c1a17", accent: "#9a4a2e" },
+    scene: { bg: "#f3e6dc", fg: "#4a2117", from: "#f0b08f", to: "#9a4a2e", shape: "circle" },
   },
   {
     slug: "boulangerie",
@@ -131,6 +134,7 @@ export const projects: Project[] = [
       page: "https://unsplash.com/photos/kdbaK6Q9G2U",
     },
     theme: { bg: "#fbf7f0", fg: "#2b1d14", accent: "#a4511c" },
+    scene: { bg: "#1f140d", fg: "#f6d9a8", from: "#f2b25c", to: "#a4511c", shape: "octagon" },
   },
   {
     slug: "restaurant",
@@ -148,6 +152,7 @@ export const projects: Project[] = [
       page: "https://unsplash.com/photos/elegant-dining-tables-set-in-a-cozy-restaurant-interior-jSH-7IjJVsQ",
     },
     theme: { bg: "#f6f1e7", fg: "#17201e", accent: "#1d5563" },
+    scene: { bg: "#d9e8e8", fg: "#103640", from: "#86c9cd", to: "#1d5563", shape: "triangle" },
   },
   {
     slug: "artisan",
@@ -165,6 +170,7 @@ export const projects: Project[] = [
       page: "https://unsplash.com/photos/a-man-working-on-a-pipe-in-a-wall-c314Gh8dXAo",
     },
     theme: { bg: "#f4f6f9", fg: "#0d1f33", accent: "#c2410c" },
+    scene: { bg: "#1b2a9e", fg: "#ffd98a", from: "#ff8a3d", to: "#ffd98a", shape: "hexagon" },
   },
 ];
 

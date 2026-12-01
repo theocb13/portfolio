@@ -5,6 +5,8 @@ import ContactForm from "@/components/ContactForm";
 import PhoneMock from "@/components/PhoneMock";
 import { BrowserFrame, PhoneFrame, shot } from "@/components/Devices";
 import StickyCta from "@/components/StickyCta";
+import Parallax from "@/components/Parallax";
+import Shape from "@/components/Shape";
 import { about, comparison, faq, guarantees, legal, offers, pains, projects, sideProjects, site, steps, type Project } from "@/lib/site";
 
 function Check() {
@@ -25,8 +27,8 @@ function Arrow() {
 
 function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
   return (
-    <p className={`flex items-center gap-2.5 text-sm font-semibold tracking-[0.14em] uppercase ${dark ? "text-lime" : "text-accent"}`}>
-      <span className={`h-px w-8 ${dark ? "bg-lime" : "bg-accent"}`} aria-hidden="true" />
+    <p className={`flex items-center gap-3 font-serif text-xl md:text-2xl ${dark ? "text-lime" : "text-accent"}`}>
+      <span className={`h-px w-10 ${dark ? "bg-lime" : "bg-accent"}`} aria-hidden="true" />
       {children}
     </p>
   );
@@ -78,8 +80,6 @@ export default function Home() {
     { label: "Malt", href: site.links.malt },
   ].filter((s) => s.href);
 
-  const heroDesktop = projects.find((p) => p.slug === "restaurant")!;
-  const heroMobile = projects.find((p) => p.slug === "salon")!;
   const cs = sideProjects[0];
 
   // Données structurées pour Google (entreprise locale).
@@ -100,72 +100,145 @@ export default function Home() {
       <Header />
 
       <main id="top">
-        {/* Héros */}
-        <section className="relative isolate overflow-hidden">
-          <div className="hero-grid absolute inset-0 -z-10" aria-hidden="true" />
-          <div className="absolute -top-40 right-[-10%] -z-10 hidden size-[38rem] rounded-full bg-accent/15 blur-3xl md:block" aria-hidden="true" />
-          <div className="absolute top-60 left-[-15%] -z-10 hidden size-[28rem] rounded-full bg-lime/40 blur-3xl md:block" aria-hidden="true" />
+        {/* Héros : scène sombre plein écran avec formes en 3D */}
+        <section className="scene relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-night text-paper">
+          <Shape kind="circle" from="#6d5dfc" to="#2b44d6" depth={1.4} duration={16} className="top-[9%] right-[-30%] size-[78vw] opacity-70 md:top-[8%] md:right-[-4%] md:size-[34rem] md:opacity-80" />
+          <Shape kind="triangle" from="#d6f264" to="#62d6a3" depth={-1.8} duration={12} delay={4} className="top-[44%] right-[22%] hidden size-44 lg:block" />
+          <Shape kind="hexagon" from="#ff9a8b" to="#ff6a88" depth={2.4} duration={18} delay={7} className="top-[13%] right-[38%] hidden size-16 lg:block" />
+          <Shape kind="octagon" from="#ffd98a" to="#ff8a3d" depth={-1.2} duration={15} delay={2} className="top-[52%] right-[4%] hidden size-28 md:block" />
+          <Shape kind="pill" from="#b36bff" to="#6d5dfc" depth={3} duration={13} delay={9} className="top-[13%] right-[6%] h-10 w-28 md:top-[70%] md:right-[5%] md:h-12 md:w-36" />
+          <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_20%,rgba(43,68,214,0.35),transparent_60%)]" aria-hidden="true" />
 
-          <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 pt-14 pb-16 md:px-8 md:pt-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pb-24">
-            <div className="flex flex-col gap-8">
-              <p className="flex w-fit items-center gap-2.5 rounded-full border border-ink/10 bg-white px-4 py-2 text-sm font-medium">
-                <span className="relative flex size-2.5" aria-hidden="true">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60" />
-                  <span className="relative inline-flex size-2.5 rounded-full bg-emerald-600" />
-                </span>
-                Disponible pour de nouveaux projets · {site.area}
-              </p>
-              <h1 className="font-display text-5xl leading-[1.02] font-bold tracking-tight md:text-7xl">
-                Des sites web qui font venir des{" "}
-                <span className="relative whitespace-nowrap">
-                  <span className="absolute inset-x-[-0.08em] bottom-[0.08em] -z-10 h-[0.38em] bg-lime" aria-hidden="true" />
-                  clients.
-                </span>
-              </h1>
-              <p className="max-w-xl text-lg leading-relaxed text-muted md:text-xl">
-                Je suis {site.name}, {site.role.toLowerCase()}. Je crée des sites rapides et sur mesure pour les commerces, artisans et
-                indépendants : réservation en ligne, horaires, référencement local. Vous vous concentrez sur votre métier, je m&apos;occupe du reste.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <a href="#contact" className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-4 font-semibold text-white shadow-[0_12px_30px_-10px_rgba(43,68,214,0.7)] transition hover:-translate-y-0.5 hover:bg-accent-dark">
-                  Demander un devis gratuit <Arrow />
-                </a>
-                <a href="#realisations" className="rounded-full border border-ink/15 bg-white px-7 py-4 font-semibold transition hover:border-ink/40">
-                  Voir mes réalisations
-                </a>
+          <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end gap-10 px-5 pt-32 pb-10 md:px-10 md:pb-14">
+            <p className="rise flex items-center gap-3 text-sm font-medium text-paper/80">
+              <span className="relative flex size-2.5" aria-hidden="true">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                <span className="relative inline-flex size-2.5 rounded-full bg-emerald-400" />
+              </span>
+              Disponible pour de nouveaux projets · {site.area}
+            </p>
+            <h1 className="font-display text-[15.5vw] leading-[0.9] md:text-[9vw] xl:text-[8.75rem]">
+              Des sites web
+              <br />
+              <span className="font-serif text-lime">qui font venir</span>
+              <br />
+              des clients.
+            </h1>
+            <div className="grid gap-8 border-t border-paper/15 pt-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+              <div className="flex flex-col gap-6">
+                <p className="max-w-xl text-lg leading-relaxed text-paper/80">
+                  Je suis {site.name}, {site.role.toLowerCase()}. Je crée des sites rapides et sur mesure pour les commerces, artisans et
+                  indépendants : réservation en ligne, horaires, référencement local.
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <a href="#contact" className="inline-flex min-h-14 items-center gap-2 rounded-full bg-lime px-7 font-semibold text-night transition hover:-translate-y-0.5 hover:bg-white">
+                    Demander un devis gratuit <Arrow />
+                  </a>
+                  <a href="#realisations" className="inline-flex min-h-14 items-center rounded-full border border-paper/30 px-7 font-semibold transition hover:border-paper">
+                    Voir les démos
+                  </a>
+                </div>
               </div>
-              <ul className="grid grid-cols-3 gap-4 border-t border-ink/10 pt-8">
+              <ul className="grid grid-cols-3 gap-4">
                 {proofs.map((p) => (
                   <li key={p.label} className="flex flex-col gap-1">
-                    <p className="font-display text-2xl font-bold tracking-tight md:text-3xl">{p.value}</p>
-                    <p className="text-sm leading-snug text-muted">{p.label}</p>
+                    <p className="font-display text-3xl md:text-4xl">{p.value}</p>
+                    <p className="font-serif text-base leading-snug text-paper/75">{p.label}</p>
                   </li>
                 ))}
               </ul>
             </div>
-
-            {/* Visuel : une démo sur ordinateur et une sur téléphone */}
-            <div className="relative mx-auto w-full max-w-xl pb-10 lg:max-w-none" aria-hidden="true">
-              <div className="rotate-[-1.5deg] lg:translate-x-4">
-                <BrowserFrame src={shot(heroDesktop.slug, "desktop")} host={new URL(heroDesktop.url).host} sizes="(min-width: 1024px) 560px, 80vw" fallback={<Poster p={heroDesktop} />} />
-              </div>
-              <PhoneFrame src={shot(heroMobile.slug, "mobile")} sizes="170px" className="absolute -bottom-2 -left-2 w-[34%] max-w-[170px] rotate-[3deg] sm:left-[-1.5rem]" />
-              <div className="absolute top-[18%] -right-2 hidden items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-[0_20px_40px_-15px_rgba(18,20,23,0.35)] ring-1 ring-ink/5 sm:flex lg:-right-6">
-                <span className="grid size-9 place-items-center rounded-full bg-emerald-100 text-emerald-700">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                </span>
-                <span className="flex flex-col">
-                  <span className="text-sm font-semibold">Nouvelle réservation</span>
-                  <span className="text-xs text-muted">Table pour 4 · vendredi 20 h</span>
-                </span>
-              </div>
-              <div className="absolute right-6 -bottom-1 flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-paper shadow-lg">
-                <span className="grid size-6 place-items-center rounded-full bg-lime text-xs font-bold text-ink">✓</span>
-                Adapté au mobile
-              </div>
-            </div>
           </div>
         </section>
+
+        {/* Réalisations : un panneau plein écran par démo, chacun avec son ambiance */}
+        <section id="realisations" aria-labelledby="realisations-titre">
+          <div className="bg-night text-paper">
+            <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 pt-10 pb-20 md:flex-row md:items-end md:justify-between md:px-10 md:pb-28">
+              <div className="flex flex-col gap-4">
+                <Eyebrow dark>Réalisations</Eyebrow>
+                <h2 id="realisations-titre" className="font-display text-6xl leading-[0.95] md:text-9xl">
+                  Testez-les
+                  <br />
+                  <span className="font-serif text-lime">comme vos clients.</span>
+                </h2>
+              </div>
+              <p className="max-w-sm text-lg leading-relaxed text-paper/80">
+                Quatre sites de démonstration pour des entreprises fictives, entièrement fonctionnels : réservation, commande, devis. Ouvrez-les sur votre téléphone.
+              </p>
+            </div>
+          </div>
+
+          {projects.map((p, i) => {
+            const host = new URL(p.url).host;
+            const sc = p.scene;
+            const n = String(projects.length).padStart(2, "0");
+            const num = String(i + 1).padStart(2, "0");
+            return (
+              <article
+                key={p.slug}
+                className="scene relative isolate overflow-hidden lg:sticky lg:top-0 lg:h-[100svh]"
+                style={{ background: sc.bg, color: sc.fg }}
+                aria-labelledby={`demo-${p.slug}`}
+              >
+                <Shape kind={sc.shape} from={sc.from} to={sc.to} depth={1.2} duration={16} className="top-[6%] left-[-20%] size-[95vw] opacity-90 lg:top-[10%] lg:left-[6%] lg:size-[34rem]" />
+                <Shape kind={sc.shape === "circle" ? "triangle" : "circle"} from={sc.to} to={sc.from} depth={-2} duration={12} delay={5} className="top-[4%] right-[6%] size-20 lg:top-[12%] lg:right-[40%] lg:size-24" />
+                <Shape kind="pill" from={sc.from} to={sc.to} depth={2.6} duration={14} delay={8} className="right-[-4%] bottom-[8%] h-12 w-32 opacity-80 lg:right-[6%] lg:bottom-[10%] lg:h-14 lg:w-44" />
+
+                <div className="relative mx-auto grid h-full max-w-7xl items-center gap-10 px-5 pt-16 pb-20 md:px-10 lg:grid-cols-[auto_minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14 lg:pt-24 lg:pb-10">
+                  <p className="flex items-center gap-3 font-display text-2xl lg:flex-col lg:gap-4" aria-label={`Démo ${i + 1} sur ${projects.length}`}>
+                    <span className="lg:text-6xl">{num}</span>
+                    <span className="h-px w-10 bg-current opacity-40 lg:h-14 lg:w-px" aria-hidden="true" />
+                    <span className="opacity-60 lg:text-3xl">{n}</span>
+                    <span className="font-serif text-lg lg:mt-2 lg:[writing-mode:vertical-rl]" aria-hidden="true">Démos</span>
+                  </p>
+
+                  <a href={p.url} tabIndex={-1} aria-hidden="true" className="group relative block pb-8">
+                    <div className="transition-transform duration-700 group-hover:-translate-y-2 group-hover:rotate-[-0.5deg]">
+                      <BrowserFrame src={shot(p.slug, "desktop")} host={host} sizes="(min-width: 1024px) 560px, 90vw" fallback={<Poster p={p} />} />
+                    </div>
+                    {shot(p.slug, "mobile") && (
+                      <PhoneFrame
+                        src={shot(p.slug, "mobile")}
+                        sizes="150px"
+                        className="absolute right-0 -bottom-2 w-[28%] max-w-[150px] rotate-[4deg] transition-transform duration-700 group-hover:-translate-y-4 group-hover:rotate-[2deg] lg:-right-6"
+                      />
+                    )}
+                  </a>
+
+                  <div className="flex flex-col gap-5">
+                    <h3 id={`demo-${p.slug}`} className="font-display text-6xl leading-[0.92] md:text-8xl">{p.name}</h3>
+                    <p className="font-serif text-2xl leading-snug md:text-3xl">{p.headline}</p>
+                    <p className="max-w-md text-base leading-relaxed opacity-85">{p.summary}</p>
+                    <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-current/20 pt-5 text-sm sm:grid-cols-3">
+                      <div className="flex flex-col gap-1">
+                        <dt className="font-display text-base">Métier</dt>
+                        <dd className="font-serif text-lg">{p.kind}</dd>
+                      </div>
+                      <div className="col-span-2 flex flex-col gap-1 sm:col-span-2">
+                        <dt className="font-display text-base">Points forts</dt>
+                        <dd className="font-serif text-lg">{p.features.join(" · ")}</dd>
+                      </div>
+                    </dl>
+                    <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3">
+                      <a
+                        href={p.url}
+                        className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-current px-6 font-semibold transition-colors hover:bg-[var(--fg)] hover:text-[var(--bg)]"
+                        style={{ "--fg": sc.fg, "--bg": sc.bg } as React.CSSProperties}
+                      >
+                        Voir le site <Arrow />
+                      </a>
+                      <a href={p.repo} className="inline-flex min-h-12 items-center gap-1.5 font-semibold underline-offset-4 hover:underline">
+                        Code source <Arrow />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </section>
+
 
         {/* Bandeau des métiers */}
         <div className="overflow-hidden border-y border-ink/10 bg-ink py-4 text-paper">
@@ -201,73 +274,6 @@ export default function Home() {
                 </li>
               ))}
             </ol>
-          </div>
-        </section>
-
-        {/* Réalisations */}
-        <section id="realisations" className="bg-white">
-          <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
-            <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-              <div className="flex max-w-2xl flex-col gap-4">
-                <Eyebrow>Réalisations</Eyebrow>
-                <h2 className="font-display text-4xl font-bold tracking-tight md:text-6xl">Testez-les comme vos clients.</h2>
-                <p className="text-lg text-muted">
-                  Quatre sites de démonstration pour des entreprises fictives, entièrement fonctionnels : réservation, commande, devis. Ouvrez-les sur votre téléphone.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-10">
-              {projects.map((p, i) => {
-                const host = new URL(p.url).host;
-                const flip = i % 2 === 1;
-                return (
-                  <article
-                    key={p.name}
-                    className="group grid items-center gap-10 overflow-hidden rounded-[2rem] px-5 py-10 md:px-10 md:py-14 lg:grid-cols-2 lg:gap-14"
-                    style={{ background: p.theme.bg }}
-                  >
-                    <a href={p.url} tabIndex={-1} aria-hidden="true" className={`relative block pb-8 ${flip ? "lg:order-2" : ""}`}>
-                      <div className="transition-transform duration-500 group-hover:-translate-y-1.5">
-                        <BrowserFrame src={shot(p.slug, "desktop")} host={host} sizes="(min-width: 1024px) 520px, 80vw" fallback={<Poster p={p} />} />
-                      </div>
-                      {shot(p.slug, "mobile") && (
-                        <PhoneFrame
-                          src={shot(p.slug, "mobile")}
-                          sizes="140px"
-                          className={`absolute -bottom-2 w-[26%] max-w-[140px] transition-transform duration-500 group-hover:-translate-y-3 ${flip ? "left-0 lg:-left-2" : "right-0 lg:-right-2"}`}
-                        />
-                      )}
-                    </a>
-                    <div className="flex flex-col gap-4" style={{ color: p.theme.fg }}>
-                      <p className="flex items-center gap-3 text-sm font-semibold">
-                        <span className="font-display text-base" style={{ color: p.theme.accent }}>0{i + 1}</span>
-                        <span>{p.kind} · démo</span>
-                      </p>
-                      <h3 className="font-display text-4xl font-bold tracking-tight md:text-5xl">{p.name}</h3>
-                      <p className="text-lg leading-relaxed opacity-80">{p.summary}</p>
-                      <ul className="flex flex-wrap gap-2" aria-label="Fonctionnalités">
-                        {p.features.map((f) => (
-                          <li key={f} className="rounded-full bg-white/80 px-3.5 py-1.5 text-sm ring-1 ring-black/5">{f}</li>
-                        ))}
-                      </ul>
-                      <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-3">
-                        <a
-                          href={p.url}
-                          className="inline-flex min-h-12 items-center gap-2 rounded-full px-6 font-semibold text-white transition hover:-translate-y-0.5"
-                          style={{ background: p.theme.fg }}
-                        >
-                          Voir le site <Arrow />
-                        </a>
-                        <a href={p.repo} className="inline-flex items-center gap-1.5 font-semibold opacity-80 hover:opacity-100">
-                          Code source <Arrow />
-                        </a>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
           </div>
         </section>
 
@@ -662,6 +668,7 @@ export default function Home() {
       </footer>
 
       <StickyCta />
+      <Parallax />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );

@@ -8,11 +8,13 @@
   --color-accent: #2b44d6;
   --color-accent-dark: #1f33a8;
   --color-lime: #d6f264;
+  --color-night: #0b1020;
 }
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  --font-serif: var(--font-serif-italic), Georgia, serif;
 }
 
 html {
@@ -81,4 +83,78 @@ details > summary::-webkit-details-marker {
     linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
   background-size: 40px 40px;
+}
+
+/* Typo d'affiche : capitales étroites, une seule graisse (pas de faux gras) */
+.font-display {
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+  font-weight: 400 !important;
+  font-synthesis: none;
+}
+.font-serif {
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Formes flottantes en 3D, qui suivent légèrement la souris (variables --mx / --my posées par <Parallax />) */
+.scene {
+  perspective: 1100px;
+}
+.shape {
+  position: absolute;
+  pointer-events: none;
+  translate: calc(var(--mx, 0) * var(--d, 1) * 1px) calc(var(--my, 0) * var(--d, 1) * 1px);
+  transition: translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: translate;
+}
+.shape > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: drift var(--t, 14s) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes drift {
+  from {
+    transform: rotate3d(1, 0.6, 0.2, var(--r0, -18deg)) translateY(0);
+  }
+  to {
+    transform: rotate3d(0.4, 1, 0.3, var(--r1, 24deg)) translateY(-22px);
+  }
+}
+
+/* Lien du menu : barre en dégradé qui glisse derrière le mot au survol */
+.menu-link {
+  position: relative;
+  isolation: isolate;
+}
+.menu-link::before {
+  content: "";
+  position: absolute;
+  inset: 55% -0.15em 8% -0.15em;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--color-accent), #b36bff, var(--color-lime));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.menu-link:hover::before,
+.menu-link:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Apparition douce des éléments secondaires du héros */
+@keyframes rise {
+  from {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--delay, 0s);
 }

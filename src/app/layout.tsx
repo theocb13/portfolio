@@ -5,10 +5,12 @@ import { site } from "@/lib/site";
 
 // Polices auto-hébergées (sous-ensemble latin), préchargées par Next.js avec une police de secours ajustée.
 const inter = localFont({ src: "../fonts/inter.woff2", weight: "100 900", variable: "--font-inter", display: "swap" });
-const bricolage = localFont({
-  src: "../fonts/bricolage.woff2",
-  weight: "200 800",
-  variable: "--font-bricolage",
+const anton = localFont({ src: "../fonts/anton.woff2", weight: "400", variable: "--font-anton", display: "swap" });
+const serif = localFont({
+  src: "../fonts/instrument-italic.woff2",
+  weight: "400",
+  style: "italic",
+  variable: "--font-serif-italic",
   display: "swap",
 });
 
@@ -28,12 +30,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f5f4f0",
+  themeColor: "#0b1020",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${inter.variable} ${bricolage.variable} antialiased`}>
+    <html lang="fr" className={`${inter.variable} ${anton.variable} ${serif.variable} antialiased`}>
       <body className="min-h-screen">{children}</body>
     </html>
   );
