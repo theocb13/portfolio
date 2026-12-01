@@ -13,7 +13,74 @@ export const site = {
     malt: "",
   },
   delay: "2 à 3 semaines",
+  // Photo de profil dans public/ (ex. "/theo.webp"). Laisser vide pour afficher l'initiale.
+  photo: "",
 };
+
+// Informations légales (page /mentions-legales). Laisser vide ce qui n'est pas encore connu : la ligne est masquée.
+export const legal = {
+  fullName: "", // TODO : nom et prénom
+  status: "", // TODO : ex. « Entrepreneur individuel (micro-entreprise) »
+  siret: "", // TODO
+  city: "Toulon",
+  host: {
+    name: "Vercel Inc.",
+    address: "440 N Barranca Ave #4133, Covina, CA 91723, États-Unis",
+    site: "https://vercel.com",
+  },
+};
+
+// Section « Qui suis-je ».
+export const about = {
+  title: "Un seul interlocuteur, du premier appel à la mise en ligne.",
+  paragraphs: [
+    "Je suis Théo, développeur web freelance basé à Toulon. Je conçois et je code moi-même chaque site, du design jusqu'à la mise en ligne : pas de sous-traitance, pas de modèle tout fait.",
+    "J'utilise les mêmes outils que les grandes plateformes du web (React, Next.js) pour livrer des sites rapides, bien référencés et faciles à faire évoluer. En parallèle, je suis co-fondateur technique de CompassSport, une application mobile pour réserver un terrain de padel ou de futsal.",
+  ],
+  values: [
+    { title: "Sur mesure", text: "Un design pensé pour votre métier et votre clientèle, jamais un thème recyclé." },
+    { title: "Sans jargon", text: "Des explications simples et des choix argumentés. Vous savez toujours où en est votre site." },
+    { title: "Proche de vous", text: "Basé à Toulon, je travaille aussi à distance, et je reste joignable après la mise en ligne." },
+  ],
+};
+
+// Section « Le constat » : les problèmes que le site résout.
+export const pains = [
+  {
+    title: "On vous cherche sur un téléphone",
+    text: "Horaires, adresse, prix : vos futurs clients vérifient tout en ligne avant de se déplacer. Sans site clair, ils vont chez le voisin.",
+  },
+  {
+    title: "Un site lent ou daté fait fuir",
+    text: "Une page qui met du temps à s'ouvrir ou qui s'affiche mal sur mobile donne une mauvaise image de votre commerce, même si votre travail est excellent.",
+  },
+  {
+    title: "Le téléphone sonne pendant que vous travaillez",
+    text: "Chaque appel pour une question simple ou une réservation vous interrompt. Un bon site répond à votre place, à toute heure.",
+  },
+];
+
+// Comparatif (qualitatif, sans chiffres inventés).
+export const comparison = {
+  columns: ["Créateur de site en ligne", "Agence", "Avec moi"],
+  rows: [
+    { label: "Design", values: ["Modèle partagé avec des milliers de sites", "Sur mesure", "Sur mesure"] },
+    { label: "Prix", values: ["Abonnement tant que le site existe", "Élevé", "Prix fixe, dès 490 €"] },
+    { label: "Interlocuteur", values: ["Vous, seul", "Chef de projet", "Le développeur, directement"] },
+    { label: "Vitesse du site", values: ["Variable", "Variable", "Optimisée et mesurée"] },
+    { label: "Le site vous appartient", values: ["Non", "Selon le contrat", "Oui, code et domaine"] },
+    { label: "Votre temps passé", values: ["Beaucoup", "Peu", "Peu"] },
+  ],
+};
+
+// Engagements affichés sous les offres.
+export const guarantees = [
+  "Devis gratuit et sans engagement",
+  "Prix fixe : le devis est le prix final",
+  "Maquette de la page d'accueil avant de lancer le développement",
+  "Paiement en deux fois",
+  "Nom de domaine et code à votre nom",
+];
 
 const u = (id: string) => `https://images.unsplash.com/${id}`;
 

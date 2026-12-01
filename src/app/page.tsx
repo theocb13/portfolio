@@ -4,7 +4,8 @@ import Header from "@/components/Header";
 import ContactForm from "@/components/ContactForm";
 import PhoneMock from "@/components/PhoneMock";
 import { BrowserFrame, PhoneFrame, shot } from "@/components/Devices";
-import { faq, offers, projects, sideProjects, site, steps, type Project } from "@/lib/site";
+import StickyCta from "@/components/StickyCta";
+import { about, comparison, faq, guarantees, legal, offers, pains, projects, sideProjects, site, steps, type Project } from "@/lib/site";
 
 function Check() {
   return (
@@ -80,6 +81,19 @@ export default function Home() {
   const heroDesktop = projects.find((p) => p.slug === "restaurant")!;
   const heroMobile = projects.find((p) => p.slug === "salon")!;
   const cs = sideProjects[0];
+
+  // Données structurées pour Google (entreprise locale).
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: site.brand,
+    description: `${site.role} : création de sites web pour commerces, artisans et indépendants.`,
+    email: site.email,
+    areaServed: site.area,
+    address: { "@type": "PostalAddress", addressLocality: legal.city, addressCountry: "FR" },
+    priceRange: offers.map((o) => o.price).join(" – "),
+    ...(socials.length > 0 && { sameAs: socials.map((s) => s.href) }),
+  };
 
   return (
     <>
@@ -166,8 +180,32 @@ export default function Home() {
           </div>
         </div>
 
+        {/* Le constat */}
+        <section aria-labelledby="constat-titre" className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
+          <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+            <div className="flex flex-col gap-4 lg:sticky lg:top-28 lg:self-start">
+              <Eyebrow>Le constat</Eyebrow>
+              <h2 id="constat-titre" className="font-display text-4xl font-bold tracking-tight md:text-6xl">Votre vitrine, c&apos;est d&apos;abord votre site.</h2>
+              <p className="text-lg leading-relaxed text-muted">
+                Avant de pousser votre porte, vos clients vous découvrent sur leur téléphone. Ce premier contact décide souvent de tout.
+              </p>
+            </div>
+            <ol className="flex flex-col gap-4">
+              {pains.map((p, i) => (
+                <li key={p.title} className="flex gap-5 rounded-3xl bg-white p-6 ring-1 ring-ink/10 md:p-8">
+                  <span className="font-display text-sm font-bold text-accent">0{i + 1}</span>
+                  <div className="flex flex-col gap-2">
+                    <h3 className="font-display text-2xl font-bold">{p.title}</h3>
+                    <p className="leading-relaxed text-muted">{p.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
         {/* Réalisations */}
-        <section id="realisations" className="cv bg-white">
+        <section id="realisations" className="bg-white">
           <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
             <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div className="flex max-w-2xl flex-col gap-4">
@@ -204,7 +242,7 @@ export default function Home() {
                     <div className="flex flex-col gap-4" style={{ color: p.theme.fg }}>
                       <p className="flex items-center gap-3 text-sm font-semibold">
                         <span className="font-display text-base" style={{ color: p.theme.accent }}>0{i + 1}</span>
-                        <span className="opacity-75">{p.kind} · démo</span>
+                        <span>{p.kind} · démo</span>
                       </p>
                       <h3 className="font-display text-4xl font-bold tracking-tight md:text-5xl">{p.name}</h3>
                       <p className="text-lg leading-relaxed opacity-80">{p.summary}</p>
@@ -337,6 +375,123 @@ export default function Home() {
           </article>
         </section>
 
+        {/* Qui suis-je */}
+        <section id="apropos" aria-labelledby="apropos-titre" className="cv border-t border-ink/10 bg-white">
+          <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+            <div className="relative mx-auto w-full max-w-sm lg:mx-0 lg:self-center">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-ink">
+                {site.photo ? (
+                  <Image src={site.photo} alt={`Portrait de ${site.name}`} fill sizes="(min-width: 1024px) 380px, 90vw" className="object-cover" />
+                ) : (
+                  <div className="hero-grid-dark flex h-full flex-col justify-between p-8 text-paper" aria-hidden="true">
+                    <span className="grid size-14 place-items-center rounded-2xl bg-lime font-display text-3xl font-bold text-ink">{site.brand.charAt(0)}</span>
+                    <p className="font-display text-5xl leading-[0.95] font-bold tracking-tight">
+                      Design.
+                      <br />
+                      Code.
+                      <br />
+                      <span className="text-lime">Mise en ligne.</span>
+                    </p>
+                  </div>
+                )}
+              </div>
+              <p className="absolute -bottom-5 left-6 flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-semibold shadow-[0_20px_40px_-15px_rgba(18,20,23,0.35)] ring-1 ring-ink/5">
+                <span className="size-2 rounded-full bg-emerald-500" aria-hidden="true" />
+                {site.name} · {site.area}
+              </p>
+            </div>
+            <div className="flex flex-col gap-6">
+              <Eyebrow>Qui suis-je</Eyebrow>
+              <h2 id="apropos-titre" className="font-display text-4xl font-bold tracking-tight md:text-5xl">{about.title}</h2>
+              {about.paragraphs.map((t) => (
+                <p key={t} className="text-lg leading-relaxed text-muted">{t}</p>
+              ))}
+              <ul className="mt-2 grid gap-4 sm:grid-cols-3">
+                {about.values.map((v) => (
+                  <li key={v.title} className="flex flex-col gap-2 rounded-2xl bg-paper p-5">
+                    <h3 className="font-display text-lg font-bold">{v.title}</h3>
+                    <p className="text-sm leading-relaxed text-muted">{v.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Comparatif */}
+        <section aria-labelledby="comparatif-titre" className="cv mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
+          <div className="mb-12 flex max-w-2xl flex-col gap-4">
+            <Eyebrow>Pourquoi moi</Eyebrow>
+            <h2 id="comparatif-titre" className="font-display text-4xl font-bold tracking-tight md:text-6xl">Le meilleur des deux mondes.</h2>
+            <p className="text-lg text-muted">La qualité d&apos;une agence, la simplicité et le prix d&apos;un indépendant.</p>
+          </div>
+          <ul className="flex flex-col gap-3 md:hidden">
+            {comparison.rows.map((r) => {
+              const mine = r.values[r.values.length - 1];
+              return (
+                <li key={r.label} className="flex flex-col gap-3 rounded-2xl bg-white p-5 ring-1 ring-ink/10">
+                  <h3 className="font-display text-lg font-bold">{r.label}</h3>
+                  <p className="flex items-start gap-2 rounded-xl bg-ink px-4 py-3 font-semibold text-paper">
+                    <span className="text-lime"><Check /></span>
+                    <span>
+                      <span className="sr-only">{comparison.columns[comparison.columns.length - 1]} : </span>
+                      {mine}
+                    </span>
+                  </p>
+                  <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+                    {r.values.slice(0, -1).map((v, i) => (
+                      <div key={i} className="contents">
+                        <dt className="font-semibold">{comparison.columns[i]}</dt>
+                        <dd className="text-muted">{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="hidden overflow-hidden rounded-3xl bg-white ring-1 ring-ink/10 md:block">
+            <table className="w-full text-left">
+              <caption className="sr-only">Comparaison entre un créateur de site en ligne, une agence et mes services</caption>
+              <thead>
+                <tr>
+                  <td className="p-5 md:p-6" />
+                  {comparison.columns.map((c, i) => (
+                    <th key={c} scope="col" className={`p-5 font-display text-lg font-bold md:p-6 ${i === comparison.columns.length - 1 ? "rounded-t-2xl bg-ink text-paper" : ""}`}>
+                      {c}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {comparison.rows.map((r, ri) => (
+                  <tr key={r.label} className="border-t border-ink/10">
+                    <th scope="row" className="p-5 font-semibold md:p-6">{r.label}</th>
+                    {r.values.map((v, i) => {
+                      const mine = i === r.values.length - 1;
+                      return (
+                        <td
+                          key={i}
+                          className={`p-5 md:p-6 ${mine ? `bg-ink font-semibold text-paper ${ri === comparison.rows.length - 1 ? "rounded-b-2xl" : ""}` : "text-muted"}`}
+                        >
+                          {mine ? (
+                            <span className="flex items-start gap-2">
+                              <span className="text-lime"><Check /></span>
+                              {v}
+                            </span>
+                          ) : (
+                            v
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
         {/* Offres */}
         <section id="offres" className="cv border-t border-ink/10 bg-white">
           <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
@@ -381,6 +536,14 @@ export default function Home() {
                 </article>
               ))}
             </div>
+            <ul className="mt-14 flex flex-wrap justify-center gap-x-8 gap-y-3 border-t border-ink/10 pt-8 text-sm font-medium" aria-label="Mes engagements">
+              {guarantees.map((g) => (
+                <li key={g} className="flex items-center gap-2">
+                  <span className="text-accent"><Check /></span>
+                  {g}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -491,8 +654,15 @@ export default function Home() {
               </span>
             ))}
           </p>
+          <nav aria-label="Informations légales" className="-mt-4 flex gap-6 text-xs text-muted">
+            <Link href="/mentions-legales" className="underline-offset-2 hover:text-ink hover:underline">Mentions légales</Link>
+            <Link href="/confidentialite" className="underline-offset-2 hover:text-ink hover:underline">Confidentialité</Link>
+          </nav>
         </div>
       </footer>
+
+      <StickyCta />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );
 }

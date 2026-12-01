@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PhoneMock from "@/components/PhoneMock";
+import SubHeader from "@/components/SubHeader";
 import { sideProjects, site } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -41,14 +42,7 @@ export default async function ProjectPage({ params }: PageProps<"/projets/[slug]
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-ink/10 bg-paper/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 md:px-8">
-          <Link href="/" className="font-display text-2xl font-bold tracking-tight">{site.brand}</Link>
-          <Link href="/#projets" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:text-accent">
-            <span aria-hidden="true">←</span> Tous les projets
-          </Link>
-        </div>
-      </header>
+      <SubHeader back="/#projets" label="Tous les projets" />
 
       <main className="mx-auto max-w-6xl px-5 md:px-8">
         {/* En-tête du projet */}

@@ -75,3 +75,10 @@ details > summary::-webkit-details-marker {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }
+
+.hero-grid-dark {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}

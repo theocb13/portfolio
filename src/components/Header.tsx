@@ -5,8 +5,8 @@ import { site } from "@/lib/site";
 
 const links = [
   { href: "#realisations", label: "Réalisations" },
-  { href: "#projets", label: "Projets" },
   { href: "#offres", label: "Offres" },
+  { href: "#apropos", label: "Qui suis-je" },
   { href: "#methode", label: "Méthode" },
   { href: "#faq", label: "FAQ" },
 ];
