@@ -15,6 +15,8 @@ export const site = {
   delay: "2 à 3 semaines",
   // Photo de profil dans public/ (ex. "/theo.webp"). Laisser vide pour afficher l'initiale.
   photo: "",
+  // Phrase de présentation (portfolio, Malt, LinkedIn…).
+  bio: "Développeur freelance à Marseille, je crée des sites web, des applis mobiles et des outils sur mesure pour les commerces et artisans du coin. Un seul interlocuteur, qui répond au téléphone et parle votre langue, pas celle des développeurs.",
 };
 
 // Informations légales (page /mentions-legales). Laisser vide ce qui n'est pas encore connu : la ligne est masquée.
@@ -38,7 +40,7 @@ export const legal = {
 export const about = {
   title: "Un seul interlocuteur, du premier appel à la mise en ligne.",
   paragraphs: [
-    "Je suis Théo, développeur web freelance basé à Marseille. Je conçois et je code moi-même chaque projet (site, application ou outil), du design jusqu'à la mise en ligne : pas de sous-traitance, pas de modèle tout fait.",
+    "Je suis Théo, développeur web et mobile freelance basé à Marseille. Je conçois et je code moi-même chaque projet (site, application ou outil), du design jusqu'à la mise en ligne : pas de sous-traitance, pas de modèle tout fait.",
     "J'utilise les mêmes outils que les grandes plateformes (React, Next.js, React Native) pour livrer des sites rapides, des applications publiées sur les stores et des outils faciles à faire évoluer. En parallèle, je suis co-fondateur technique de CompassSport, une application mobile pour réserver un terrain de padel ou de futsal.",
   ],
   values: [

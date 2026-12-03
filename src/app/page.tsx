@@ -456,6 +456,7 @@ export default function Home() {
             <div className="flex flex-col gap-6">
               <Tag>Qui suis-je</Tag>
               <h2 id="apropos-titre" className="font-display text-4xl leading-[1.05] font-extrabold tracking-tight md:text-5xl">{about.title}</h2>
+              <p className="border-l-4 border-ink pl-5 font-display text-xl leading-snug font-bold md:text-2xl">{site.bio}</p>
               {about.paragraphs.map((t) => (
                 <p key={t} className="text-lg leading-relaxed">{t}</p>
               ))}
