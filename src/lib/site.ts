@@ -10,7 +10,7 @@ export const site = {
   links: {
     github: "https://github.com/theocb13",
     linkedin: "",
-    malt: "",
+    malt: "https://www.malt.fr/profile/theocollardbovy",
   },
   delay: "2 à 3 semaines",
   // Photo de profil dans public/ (ex. "/theo.webp"). Laisser vide pour afficher l'initiale.
