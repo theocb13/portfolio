@@ -5,7 +5,7 @@ export const site = {
   name: "Théo",
   role: "Développeur web et mobile freelance",
   area: "Marseille et à distance",
-  email: "theocb13@gmail.com",
+  email: "theo.collardbovy@gmail.com",
   // Laisser vide ("") pour masquer un lien.
   links: {
     github: "https://github.com/theocb13",
